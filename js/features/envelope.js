@@ -66,21 +66,21 @@ function showEnvelopeReplyPopup(letter) {
             <span style="font-size:26px;">💌</span>
             <div>
                 <div style="font-size:14px;font-weight:700;color:var(--text-primary);">收到了一封回信</div>
-                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;opacity:0.8;">Ta 给你写了回信，快去看看吧~</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;opacity:0.8;">Ta 給你写了回信，快去看看吧~</div>
             </div>
         </div>
         <div style="display:flex;gap:8px;">
             <button onclick="document.getElementById('envelope-reply-popup').remove();" style="flex:1;padding:8px 0;border-radius:12px;border:1px solid var(--border-color);background:var(--primary-bg);color:var(--text-secondary);font-size:13px;cursor:pointer;">稍后查看</button>
-            <button onclick="openEnvelopeAndViewReply('${letter.id}');" style="flex:2;padding:8px 0;border-radius:12px;border:none;background:var(--accent-color);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">立即阅读 ✉</button>
+            <button onclick="openEnvelopeAndViewReply('${letter.id}');" style="flex:2;padding:8px 0;border-radius:12px;border:none;background:var(--accent-color);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">立即阅讀 ✉</button>
         </div>`;
     document.body.appendChild(popup);
     setTimeout(() => { if (popup.parentNode) popup.remove(); }, 8000);
 }
 
 const APPEARANCE_PANEL_TITLES = {
-    'theme': '主题配色', 'font': '字体设置', 'background': '聊天背景',
-    'bubble': '气泡样式', 'avatar': '聊天头像', 'css': '自定义CSS',
-    'font-bg': '背景 & 字体', 'bubble-css': '气泡 & CSS'
+    'theme': '主題配色', 'font': '字體设置', 'background': '聊天背景',
+    'bubble': '氣泡樣式', 'avatar': '聊天頭貼', 'css': '自訂CSS',
+    'font-bg': '背景 & 字體', 'bubble-css': '氣泡 & CSS'
 };
 window.showAppearancePanel = function(panel) {
     const panelMap = {
@@ -171,7 +171,7 @@ function renderOutboxList() {
         list.innerHTML = `<div class="env-empty">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
             <div style="font-size:14px;font-weight:500;margin-top:4px;">还没有寄出任何信件</div>
-            <div style="font-size:12px;margin-top:6px;opacity:0.6;">提笔写下心意，寄送给Ta吧~</div>
+            <div style="font-size:12px;margin-top:6px;opacity:0.6;">提笔写下心意，寄送給Ta吧~</div>
         </div>`;
         return;
     }
@@ -213,7 +213,7 @@ function renderInboxList() {
         list.innerHTML = `<div class="env-empty">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/><polyline points="22 13 12 13"/><path d="M19 16l-5-3-5 3"/></svg>
             <div style="font-size:14px;font-weight:500;margin-top:4px;">还没有收到回信</div>
-            <div style="font-size:12px;margin-top:6px;opacity:0.6;">对方正在认真回复中，请稍候~</div>
+            <div style="font-size:12px;margin-top:6px;opacity:0.6;">對方正在認真回复中，请稍候~</div>
         </div>`;
         return;
     }
@@ -276,7 +276,7 @@ window.viewEnvLetter = function(section, id) {
     const toLine = document.getElementById('env-view-to-line');
     const greetingLine = document.getElementById('env-view-greeting-line');
     if (section === 'outbox') {
-        const partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '亲爱的';
+        const partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '亲愛的';
         if (toLine) toLine.textContent = `致 ${partnerName}：`;
         if (greetingLine) greetingLine.textContent = '见字如面，望君安好。';
     } else {
@@ -295,7 +295,7 @@ window.viewEnvLetter = function(section, id) {
         const myName = (typeof settings !== 'undefined' && settings.myName) || '你';
         if (signNameEl) signNameEl.textContent = myName;
     } else {
-        const partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '对方';
+        const partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '對方';
         if (signNameEl) signNameEl.textContent = partnerName;
     }
 
@@ -314,7 +314,7 @@ window.viewEnvLetter = function(section, id) {
             origCtx.style.display = 'block';
             if (origExpand) {
                 origExpand.style.display = letter.originalContent.length > 120 ? 'block' : 'none';
-                origExpand.textContent = '展开查看全文';
+                origExpand.textContent = '展開查看全文';
             }
         } else {
             origCtx.style.display = 'none';
@@ -332,7 +332,7 @@ window.toggleEnvEdit = function() {
     if (isEditing) {
         contentEl.style.display = 'block';
         editEl.style.display = 'none';
-        editBtn.textContent = '编辑';
+        editBtn.textContent = '編輯';
         saveBtn.style.display = 'none';
     } else {
         contentEl.style.display = 'none';
@@ -344,7 +344,7 @@ window.toggleEnvEdit = function() {
 
 window.saveEnvEdit = function() {
     const newContent = document.getElementById('env-edit-input').value.trim();
-    if (!newContent) { showNotification('内容不能为空', 'warning'); return; }
+    if (!newContent) { showNotification('內容不能為空', 'warning'); return; }
     const letters = editingEnvSection === 'outbox' ? envelopeData.outbox : envelopeData.inbox;
     const letter = letters.find(l => l.id === editingEnvId);
     if (letter) {
@@ -363,7 +363,7 @@ window.closeEnvViewModal = function() {
 
 window.deleteEnvLetter = function(event, section, id) {
     event.stopPropagation();
-    if (!confirm('确定要删除这封信吗？')) return;
+    if (!confirm('確定要刪除這封信嗎？')) return;
     if (section === 'outbox') {
         envelopeData.outbox = envelopeData.outbox.filter(l => l.id !== id);
     } else {
@@ -371,7 +371,7 @@ window.deleteEnvLetter = function(event, section, id) {
     }
     saveEnvelopeData();
     renderEnvelopeLists();
-    showNotification('已删除', 'success');
+    showNotification('已刪除', 'success');
 };
 
 window.openNewEnvelopeForm = function() {
@@ -396,7 +396,7 @@ window.cancelEnvelopeCompose = function() {
 
 function handleSendEnvelope() {
     const text = document.getElementById('envelope-input').value.trim();
-    if (!text) { showNotification('信件内容不能为空', 'warning'); return; }
+    if (!text) { showNotification('信件內容不能為空', 'warning'); return; }
 
     const sendToChat = document.getElementById('env-send-to-chat').checked;
     if (sendToChat) {
@@ -416,6 +416,6 @@ function handleSendEnvelope() {
 
     cancelEnvelopeCompose();
     switchEnvTab('outbox');
-    showNotification(`信件已寄出，预计 ${Math.floor(randomHours)} 小时后收到回信 ✉️`, 'success');
+    showNotification(`信件已寄出，预计 ${Math.floor(randomHours)} 小時后收到回信 ✉️`, 'success');
 }
 

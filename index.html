@@ -69,7 +69,7 @@
                         <div class="splash-slide-body">
                             <strong>本網站不盈利。</strong>從未向任何人收取一分錢，也絕無日後"圈錢"的計畫。<br><br>
                             這裡承載的是真實的情感與創作熱情，而非商業利益。<br><br>
-                            伴随網站逐漸破圈，<em>造謠、汙衊、盈利質疑、冷嘲熱諷</em>——這些或許都是無法完全回避的代價。<br><br>
+                            伴隨網站逐漸破圈，<em>造謠、汙衊、盈利質疑、冷嘲熱諷</em>——這些或許都是無法完全回避的代價。<br><br>
                             我本無意計較，但請來訪者保有基本的善意，不要讓熱愛變成消耗。
                         </div>
                     </div>
@@ -263,8 +263,8 @@
                     <div class="ti-settings-row-label">
                         <div class="ti-settings-row-icon">❤︎</div>
                         <div>
-                            <div class="ti-settings-row-text">顯示頭像</div>
-                            <div class="ti-settings-row-sub">在指示器左側顯示對方頭像</div>
+                            <div class="ti-settings-row-text">顯示頭貼</div>
+                            <div class="ti-settings-row-sub">在指示器左側顯示對方頭貼</div>
                         </div>
                     </div>
                     <div class="setting-pill-row" id="ti-avatar-toggle" style="pointer-events:auto;cursor:pointer;background:var(--primary-bg);border-radius:14px;padding:10px 14px;border:1px solid var(--border-color);">
@@ -355,7 +355,7 @@
                 <button class="combo-tab-btn" data-tab="partner-sticker"><i class="fas fa-heart" style="font-size:10px;"></i> 對方</button>
                 <button class="combo-tab-btn" data-tab="poke">拍一拍</button>
                 <div style="margin-left:auto;display:flex;align-items:center;gap:4px;">
-                    <button id="sticker-add-btn" onclick="document.getElementById('my-sticker-quick-upload').click()" title="新增我的表情" style="background:var(--accent-color);border:none;cursor:pointer;padding:4px 10px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;border-radius:8px;transition:all 0.2s;box-shadow:0 2px 8px rgba(var(--accent-color-rgb),0.35);" onmouseover="this.style.opacity='0.85';this.style.transform='scale(1.05)'" onmouseout="this.style.opacity='1';this.style.transform='scale(1)'"><i class="fas fa-plus"></i> 添加</button>
+                    <button id="sticker-add-btn" onclick="document.getElementById('my-sticker-quick-upload').click()" title="新增我的表情" style="background:var(--accent-color);border:none;cursor:pointer;padding:4px 10px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;border-radius:8px;transition:all 0.2s;box-shadow:0 2px 8px rgba(var(--accent-color-rgb),0.35);" onmouseover="this.style.opacity='0.85';this.style.transform='scale(1.05)'" onmouseout="this.style.opacity='1';this.style.transform='scale(1)'"><i class="fas fa-plus"></i> 新增</button>
                     <button onclick="window.openMyStickerSettings()" title="管理表情庫" style="background:none;border:none;cursor:pointer;padding:4px 8px;color:var(--text-secondary);font-size:12px;display:flex;align-items:center;gap:3px;border-radius:6px;transition:all 0.2s;" onmouseover="this.style.background='rgba(var(--accent-color-rgb),0.12)';this.style.color='var(--accent-color)'" onmouseout="this.style.background='none';this.style.color='var(--text-secondary)'"><i class="fas fa-cog"></i></button>
                 </div>
             </div>
@@ -383,7 +383,7 @@
     <div class="modal" id="avatar-modal">
         <div class="modal-content">
             <div class="modal-title">
-                <i class="fas fa-portrait"></i><span id="avatar-modal-title">上傳頭像</span>
+                <i class="fas fa-portrait"></i><span id="avatar-modal-title">上傳頭貼</span>
             </div>
             <input type="file" class="modal-input" id="avatar-input" accept="image/*"><div class="modal-buttons">
                 <button class="modal-btn modal-btn-secondary" id="cancel-avatar">取消</button><button class="modal-btn modal-btn-primary" id="save-avatar">保存</button>
@@ -396,7 +396,7 @@
             <div class="modal-title">
                 <i class="fas fa-sticky-note"></i><span>編輯注釋</span>
             </div>
-            <textarea class="modal-textarea" id="note-input" placeholder="為這條訊息添加注釋..."></textarea><div class="modal-buttons">
+            <textarea class="modal-textarea" id="note-input" placeholder="為這條訊息新增注釋..."></textarea><div class="modal-buttons">
                 <button class="modal-btn modal-btn-secondary" id="cancel-note">取消</button><button class="modal-btn modal-btn-primary" id="save-note">保存</button>
             </div>
         </div>
@@ -582,7 +582,7 @@
         <div class="settings-section" id="group-members-section" style="display:none;">
             <div class="settings-section-title" style="display:flex;align-items:center;justify-content:space-between;">
                 <span><i class="fas fa-users"></i>群成員</span>
-                <button onclick="openAddGroupMember()" class="modal-btn modal-btn-primary" style="padding:5px 12px;font-size:12px;"><i class="fas fa-plus"></i> 添加</button>
+                <button onclick="openAddGroupMember()" class="modal-btn modal-btn-primary" style="padding:5px 12px;font-size:12px;"><i class="fas fa-plus"></i> 新增</button>
             </div>
             <div id="group-members-list" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
         </div>
@@ -596,14 +596,14 @@
 <div class="modal" id="group-member-edit-modal" style="z-index:2200;">
     <div class="modal-content" style="max-width:320px;">
         <div class="modal-title">
-            <i class="fas fa-user-edit"></i><span id="group-member-edit-title">添加成員</span>
+            <i class="fas fa-user-edit"></i><span id="group-member-edit-title">新增成員</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;padding:4px 0;">
             <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
                 <div id="group-member-avatar-preview" onclick="document.getElementById('group-member-avatar-input').click()" style="width:64px;height:64px;border-radius:50%;background:var(--primary-bg);border:2px dashed var(--border-color);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;flex-shrink:0;">
                     <i class="fas fa-camera" style="font-size:20px;color:var(--text-secondary);"></i>
                 </div>
-                <span style="font-size:11px;color:var(--text-secondary);">點擊上傳頭像</span>
+                <span style="font-size:11px;color:var(--text-secondary);">點擊上傳頭貼</span>
                 <input type="file" id="group-member-avatar-input" accept="image/*" style="display:none;" onchange="previewGroupMemberAvatar(this)">
             </div>
             <div>
@@ -681,7 +681,7 @@
         <i class="fas fa-comment"></i><span>氣泡 & CSS</span>
     </div>
     <div class="settings-card" onclick="showAppearancePanel('avatar')" style="cursor:pointer;">
-        <i class="fas fa-user-circle"></i><span>聊天頭像</span>
+        <i class="fas fa-user-circle"></i><span>聊天頭貼</span>
     </div>
 </div>
 
@@ -764,7 +764,7 @@
                 <input type="file" id="bg-gallery-input" accept="image/*" style="display: none;">
             </div>
             <div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;opacity:0.75;line-height:1.5;">
-                支持圖片及 GIF 動圖。點擊 <i class="fas fa-plus" style="font-size:10px;"></i> 添加，點擊項目應用。
+                支持圖片及 GIF 動圖。點擊 <i class="fas fa-plus" style="font-size:10px;"></i> 新增，點擊項目應用。
             </div>
             <div class="bg-gallery" id="background-gallery-list"></div>
             <div style="text-align: center; margin-top: 10px;">
@@ -800,14 +800,14 @@
 
     <div id="appearance-panel-avatar" class="appearance-sub-panel" style="display:none;">
         <div class="settings-section">
-            <div class="settings-section-title"><i class="fas fa-user-circle"></i>聊天頭像</div>
+            <div class="settings-section-title"><i class="fas fa-user-circle"></i>聊天頭貼</div>
             <div id="in-chat-avatar-toggle-2" style="display:flex;align-items:center;gap:12px;background:var(--primary-bg);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all 0.2s;margin-bottom:10px;">
                 <div style="width:36px;height:36px;border-radius:50%;background:rgba(var(--accent-color-rgb),0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                     <i id="avatar-toggle-icon-2" class="fas fa-user-circle" style="font-size:18px;color:var(--accent-color);"></i>
                 </div>
                 <div style="flex:1;">
-                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">顯示聊天頭像</div>
-                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" id="avatar-toggle-status-2">已開啟 — 訊息旁顯示頭像</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">顯示聊天頭貼</div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" id="avatar-toggle-status-2">已開啟 — 訊息旁顯示頭貼</div>
                 </div>
                 <div id="avatar-toggle-pill-2" style="width:44px;height:24px;border-radius:24px;background:var(--accent-color);position:relative;transition:background 0.3s;flex-shrink:0;">
                     <div id="avatar-toggle-knob-2" style="position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;right:3px;transition:right 0.25s;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>
@@ -819,7 +819,7 @@
                     <i class="fas fa-users" style="font-size:16px;color:var(--accent-color);"></i>
                 </div>
                 <div style="flex:1;">
-                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">每條訊息都顯示頭像</div>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">每條訊息都顯示頭貼</div>
                     <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" id="always-avatar-status">已關閉 — 僅首條訊息顯示</div>
                 </div>
                 <div id="always-avatar-pill" style="width:44px;height:24px;border-radius:24px;background:var(--border-color);position:relative;transition:background 0.3s;flex-shrink:0;">
@@ -840,12 +840,12 @@
                 </div>
             </div>
             <div class="font-size-control" id="in-chat-avatar-size-control-2">
-                <span class="font-size-label">頭像尺寸:</span>
+                <span class="font-size-label">頭貼尺寸:</span>
                 <input type="range" min="24" max="48" value="36" class="font-size-slider" id="in-chat-avatar-size-slider-2">
                 <span class="font-size-value" id="in-chat-avatar-size-value-2">36px</span>
             </div>
             <div id="in-chat-avatar-position-control-2" style="margin-top:10px;">
-                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:500;">頭像對齊方式</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:500;">頭貼對齊方式</div>
                 <div style="display:flex;gap:8px;">
                     <button id="avatar-pos-top-2" class="modal-btn modal-btn-secondary" data-pos="top" style="flex:1;font-size:12px;padding:7px 0;"><i class="fas fa-arrow-up"></i> 頂部</button>
                     <button id="avatar-pos-center-2" class="modal-btn modal-btn-primary" data-pos="center" style="flex:1;font-size:12px;padding:7px 0;"><i class="fas fa-arrows-alt-v"></i> 居中</button>
@@ -861,7 +861,7 @@
                 </div>
             </div>
             <div id="in-chat-avatar-shape-control-2" style="margin-top:12px;">
-                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:500;">頭像形状</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:500;">頭貼形狀</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <button class="modal-btn modal-btn-primary avatar-shape-btn-2" data-shape="circle" style="flex:1;font-size:12px;padding:7px 4px;min-width:60px;">● 圓形</button>
                     <button class="modal-btn modal-btn-secondary avatar-shape-btn-2" data-shape="square" style="flex:1;font-size:12px;padding:7px 4px;min-width:60px;">■ 方形</button>
@@ -898,8 +898,8 @@
         </div>
 
         <div class="settings-section">
-            <div class="settings-section-title"><i class="fas fa-id-badge"></i>頭像框設定</div>
-            <h4 style="font-size:13px;font-weight:600;margin:10px 0 8px;color:var(--text-primary);">我的頭像框</h4>
+            <div class="settings-section-title"><i class="fas fa-id-badge"></i>頭貼框設定</div>
+            <h4 style="font-size:13px;font-weight:600;margin:10px 0 8px;color:var(--text-primary);">我的頭貼框</h4>
             <div class="frame-settings-container">
                 <div class="frame-preview-wrapper">
                     <div class="frame-preview" id="my-frame-preview-2">
@@ -931,7 +931,7 @@
             </div>
             <input type="file" id="my-frame-file-input-2" class="file-input" accept="image/png, image/webp, image/gif">
 
-            <h4 style="font-size:13px;font-weight:600;margin:20px 0 8px;border-top:1px dashed var(--border-color);padding-top:14px;color:var(--text-primary);">夢角的頭像框</h4>
+            <h4 style="font-size:13px;font-weight:600;margin:20px 0 8px;border-top:1px dashed var(--border-color);padding-top:14px;color:var(--text-primary);">夢角的頭貼框</h4>
             <div class="frame-settings-container">
                 <div class="frame-preview-wrapper">
                     <div class="frame-preview" id="partner-frame-preview-2">
@@ -1107,7 +1107,7 @@
                         </div>
                     </div>
 
-                    <p class="cs-group-label" style="margin-top:4px;">時間戳</p>
+                    <p class="cs-group-label" style="margin-top:4px;">時間戳記</p>
                     <div class="cs-card">
                         <div class="cs-time-grid" id="time-format-options">
                             <div class="settings-item time-fmt-opt active" data-fmt="HH:mm">
@@ -1123,7 +1123,7 @@
                                 <i class="fas fa-clock"></i><span>2:05:30 PM</span>
                             </div>
                             <div class="settings-item time-fmt-opt" data-fmt="off">
-                                <i class="fas fa-eye-slash"></i><span>關閉時間戳</span>
+                                <i class="fas fa-eye-slash"></i><span>關閉時間戳記</span>
                             </div>
                         </div>
                     </div>
@@ -1337,7 +1337,7 @@
                 <div class="cs-panel" id="cs-panel-names">
                     <p class="cs-group-label">聊天暱稱</p>
                     <div class="cs-name-row">
-                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改夢角的昵称';ni.value=(typeof settings!=='undefined'?settings.partnerName:'夢角');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.partnerName=n;var pEls=document.querySelectorAll('.username[data-role=partner],.partner-name,.contact-name');pEls.forEach(function(el){el.textContent=n;});if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('夢角暱稱已更新為「'+n+'」✦','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
+                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改夢角的暱稱';ni.value=(typeof settings!=='undefined'?settings.partnerName:'夢角');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.partnerName=n;var pEls=document.querySelectorAll('.username[data-role=partner],.partner-name,.contact-name');pEls.forEach(function(el){el.textContent=n;});if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('夢角暱稱已更新為「'+n+'」✦','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
                             <i class="fas fa-user"></i>
                             <span>修改夢角名稱</span>
                         </button>
@@ -1424,7 +1424,7 @@
         </div>
         <div id="wishlist-list" style="max-height:50vh;overflow-y:auto;"></div>
         <div id="wishlist-add-form" style="display:none;padding:10px 0;">
-            <div id="wishlist-add-title" style="font-weight:600;margin-bottom:10px;">添加心願</div>
+            <div id="wishlist-add-title" style="font-weight:600;margin-bottom:10px;">新增心願</div>
             <input type="text" id="wishlist-name-input" placeholder="心願名稱" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);outline:none;">
             <input type="text" id="wishlist-price-input" placeholder="價格（可選）" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);outline:none;">
             <textarea id="wishlist-note-input" placeholder="備註（可選）" rows="3" style="width:100%;margin-bottom:10px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);outline:none;resize:vertical;"></textarea>
@@ -1435,7 +1435,7 @@
             </div>
         </div>
         <div class="modal-buttons" style="margin-top:12px;">
-            <button class="modal-btn modal-btn-primary" id="wishlist-add-btn"><i class="fas fa-plus"></i> 添加</button>
+            <button class="modal-btn modal-btn-primary" id="wishlist-add-btn"><i class="fas fa-plus"></i> 新增</button>
             <button class="modal-btn modal-btn-secondary" id="close-wishlist">關閉</button>
         </div>
     </div>
@@ -1452,7 +1452,7 @@
         </div>
         <div id="watchlist-list" style="max-height:50vh;overflow-y:auto;"></div>
         <div id="watchlist-add-form" style="display:none;padding:10px 0;">
-            <div id="watchlist-add-title" style="font-weight:600;margin-bottom:10px;">添加紀錄</div>
+            <div id="watchlist-add-title" style="font-weight:600;margin-bottom:10px;">新增紀錄</div>
             <input type="text" id="watchlist-title-input" placeholder="標題/名稱" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);outline:none;">
             <select id="watchlist-type-select" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);outline:none;">
                 <option value="movie">影視</option>
@@ -1479,7 +1479,7 @@
             </div>
         </div>
         <div class="modal-buttons" style="margin-top:12px;">
-            <button class="modal-btn modal-btn-primary" id="watchlist-add-btn"><i class="fas fa-plus"></i> 添加</button>
+            <button class="modal-btn modal-btn-primary" id="watchlist-add-btn"><i class="fas fa-plus"></i> 新增</button>
             <button class="modal-btn modal-btn-secondary" id="close-watchlist">關閉</button>
         </div>
     </div>
@@ -1756,7 +1756,7 @@
             </div>
             <div style="display:flex; gap:8px;">
                 <button class="modal-btn modal-btn-secondary" onclick="closeCustomMoodDialog()" style="flex:1; font-size:12px;">取消</button>
-                <button class="modal-btn modal-btn-primary" onclick="saveCustomMood()" style="flex:1; font-size:12px;">添加</button>
+                <button class="modal-btn modal-btn-primary" onclick="saveCustomMood()" style="flex:1; font-size:12px;">新增</button>
             </div>
         </div>
     
@@ -1925,7 +1925,7 @@
                                         <button onclick="document.getElementById('ann-icon-img-input').click()" title="上傳圖片圖標" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;background:rgba(var(--accent-color-rgb),0.15);border:none;border-radius:6px;cursor:pointer;font-size:10px;color:var(--accent-color);display:flex;align-items:center;justify-content:center;padding:0;"><i class="fas fa-image"></i></button>
                                         <input type="file" id="ann-icon-img-input" accept="image/*" style="display:none" onchange="handleAnnStatusIconUpload(this)">
                                     </div>
-                                    <button onclick="addAnnStatusPoolItem()" style="padding:9px 18px;background:var(--accent-color);color:white;border:none;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;flex-shrink:0;font-family:var(--font-family);letter-spacing:0.5px;">添加</button>
+                                    <button onclick="addAnnStatusPoolItem()" style="padding:9px 18px;background:var(--accent-color);color:white;border:none;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;flex-shrink:0;font-family:var(--font-family);letter-spacing:0.5px;">新增</button>
                                 </div>
                             </div>
                         </div>
@@ -2211,7 +2211,7 @@
             <input type="text" class="modal-input" id="new-song-url" placeholder="音訊連結 (mp3/m4a 連結)">
             <div class="modal-buttons">
                 <button class="modal-btn modal-btn-secondary" id="cancel-add-song">取消</button>
-                <button class="modal-btn modal-btn-primary" id="confirm-add-song">添加播放</button>
+                <button class="modal-btn modal-btn-primary" id="confirm-add-song">新增播放</button>
             </div>
         </div>
     </div>

@@ -12,7 +12,7 @@
         '<div class="dm-topbar">'
         +   '<div class="dm-topbar-left">'
         +     '<button class="dm-topbar-back" id="back-data"><i class="fas fa-arrow-left"></i></button>'
-        +     '<span class="dm-topbar-title">数据管理</span>'
+        +     '<span class="dm-topbar-title">數據管理</span>'
         +   '</div>'
         +   '<button class="dm-topbar-close" id="close-data"><i class="fas fa-xmark"></i></button>'
         + '</div>'
@@ -26,22 +26,22 @@
         +     '</div>'
         +     '<div class="dm-stats-grid">'
         +       '<div class="dm-stat-block"><div class="dm-stat-block-icon" style="color:var(--accent-color)"><i class="fas fa-comments"></i></div><div class="dm-stat-pill-val" id="dm-stat-msgs">—</div><div class="dm-stat-pill-key">聊天记录</div></div>'
-        +       '<div class="dm-stat-block"><div class="dm-stat-block-icon" style="color:#9C6FD4"><i class="fas fa-sliders"></i></div><div class="dm-stat-pill-val" id="dm-stat-settings">—</div><div class="dm-stat-pill-key">设置数据</div></div>'
-        +       '<div class="dm-stat-block"><div class="dm-stat-block-icon" style="color:#3BC8A4"><i class="fas fa-images"></i></div><div class="dm-stat-pill-val" id="dm-stat-media">—</div><div class="dm-stat-pill-key">图片媒体</div></div>'
+        +       '<div class="dm-stat-block"><div class="dm-stat-block-icon" style="color:#9C6FD4"><i class="fas fa-sliders"></i></div><div class="dm-stat-pill-val" id="dm-stat-settings">—</div><div class="dm-stat-pill-key">设置數據</div></div>'
+        +       '<div class="dm-stat-block"><div class="dm-stat-block-icon" style="color:#3BC8A4"><i class="fas fa-images"></i></div><div class="dm-stat-pill-val" id="dm-stat-media">—</div><div class="dm-stat-pill-key">圖片媒體</div></div>'
         +     '</div>'
         +     '<div class="dm-progress-track"><div class="dm-progress-fill" id="dm-storage-bar" style="width:0%"></div></div>'
         +   '</div>'
 
-        +   '<div class="dm-section-label"><i class="fas fa-cloud-upload-alt"></i> 备份与恢复</div>'
+        +   '<div class="dm-section-label"><i class="fas fa-cloud-upload-alt"></i> 备份与恢復</div>'
         +   '<div class="dm-grid">'
         +     '<div class="dm-tile" id="dm-tile-full-backup">'
         +       '<div class="dm-tile-icon blue"><i class="fas fa-layer-group"></i></div>'
-        +       '<div class="dm-tile-info"><div class="dm-tile-title">全量备份</div><div class="dm-tile-desc">所有设置与数据</div></div>'
+        +       '<div class="dm-tile-info"><div class="dm-tile-title">全量备份</div><div class="dm-tile-desc">所有设置与數據</div></div>'
         +       '<i class="fas fa-chevron-right dm-tile-arrow"></i>'
         +     '</div>'
         +     '<div class="dm-tile" id="dm-tile-chat-backup">'
         +       '<div class="dm-tile-icon teal"><i class="fas fa-comments"></i></div>'
-        +       '<div class="dm-tile-info"><div class="dm-tile-title">聊天记录</div><div class="dm-tile-desc">消息内容单独备份</div></div>'
+        +       '<div class="dm-tile-info"><div class="dm-tile-title">聊天记录</div><div class="dm-tile-desc">消息內容單独备份</div></div>'
         +       '<i class="fas fa-chevron-right dm-tile-arrow"></i>'
         +     '</div>'
         +   '</div>'
@@ -53,11 +53,11 @@
         +     '<button id="import-chat-btn"></button>'
         +   '</div>'
 
-        +   '<div class="dm-section-label"><i class="fas fa-bell"></i> 通知与关于</div>'
+        +   '<div class="dm-section-label"><i class="fas fa-bell"></i> 通知与關于</div>'
         +   '<div class="dm-row-card">'
         +     '<div class="dm-row-item">'
         +       '<div class="dm-row-icon amber"><i class="fas fa-bell"></i></div>'
-        +       '<div class="dm-row-info"><div class="dm-row-title">后台消息推送</div><div class="dm-row-desc" id="notif-status-text">收到新消息时弹出提醒</div></div>'
+        +       '<div class="dm-row-info"><div class="dm-row-title">后台消息推送</div><div class="dm-row-desc" id="notif-status-text">收到新消息時弹出提醒</div></div>'
         +       '<label class="dm-toggle-pill"><input type="checkbox" id="notif-permission-toggle" onchange="handleNotifToggle(this)"><span class="dm-toggle-slider"></span></label>'
         +     '</div>'
         +     '<div class="dm-row-item" id="replay-tutorial-btn-row" style="cursor:pointer">'
@@ -67,7 +67,7 @@
         +     '</div>'
         +     '<div class="dm-row-item" id="open-credits-row" style="cursor:pointer">'
         +       '<div class="dm-row-icon violet"><i class="fas fa-scroll"></i></div>'
-        +       '<div class="dm-row-info"><div class="dm-row-title">声明与致谢</div><div class="dm-row-desc">开源声明、致谢名单</div></div>'
+        +       '<div class="dm-row-info"><div class="dm-row-title">声明与致谢</div><div class="dm-row-desc">開源声明、致谢名單</div></div>'
         +       '<button class="dm-nav-btn" id="open-credits-btn"><i class="fas fa-chevron-right"></i></button>'
         +     '</div>'
         +   '</div>'
@@ -77,14 +77,14 @@
         +     '<button class="dm-danger-card dm-danger-card-orange dm-danger-card-half" id="clear-chat-only">'
         +       '<div class="dm-danger-card-icon"><i class="fas fa-eraser"></i></div>'
         +       '<div class="dm-danger-card-body">'
-        +         '<div class="dm-danger-card-title">清除会话</div>'
-        +         '<div class="dm-danger-card-desc">删除本会话消息</div>'
+        +         '<div class="dm-danger-card-title">清除對話</div>'
+        +         '<div class="dm-danger-card-desc">刪除本對話消息</div>'
         +       '</div>'
         +     '</button>'
         +     '<button class="dm-danger-card dm-danger-card-red dm-danger-card-half" id="clear-storage">'
         +       '<div class="dm-danger-card-icon"><i class="fas fa-skull-crossbones"></i></div>'
         +       '<div class="dm-danger-card-body">'
-        +         '<div class="dm-danger-card-title">重置数据</div>'
+        +         '<div class="dm-danger-card-title">重置數據</div>'
         +         '<div class="dm-danger-card-desc">清空所有，不可撤销</div>'
         +       '</div>'
         +     '</button>'
@@ -100,16 +100,16 @@
         +     '<div class="dm-drawer-handle"></div>'
         +     '<div class="dm-drawer-title">'
         +       '<div class="dm-drawer-title-icon blue" style="background:linear-gradient(135deg,#4A90E2,#3576C8);color:#fff"><i class="fas fa-layer-group"></i></div>'
-        +       '<div><div class="dm-drawer-title-text">全量备份</div><div class="dm-drawer-subtitle">包含所有设置、外观、字卡等数据</div></div>'
+        +       '<div><div class="dm-drawer-title-text">全量备份</div><div class="dm-drawer-subtitle">包含所有设置、外观、字卡等數據</div></div>'
         +     '</div>'
         +     '<div class="dm-drawer-actions">'
         +       '<button class="dm-drawer-action-btn primary" id="export-all-settings-real">'
         +         '<div class="dm-drawer-btn-icon"><i class="fas fa-download"></i></div>'
-        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导出备份</div><div class="dm-drawer-btn-desc">将数据保存为文件</div></div>'
+        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导出备份</div><div class="dm-drawer-btn-desc">將數據保存為文件</div></div>'
         +       '</button>'
         +       '<button class="dm-drawer-action-btn" id="import-all-settings-real">'
         +         '<div class="dm-drawer-btn-icon"><i class="fas fa-upload"></i></div>'
-        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">从文件恢复</div><div class="dm-drawer-btn-desc">选择之前导出的备份文件</div></div>'
+        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">从文件恢復</div><div class="dm-drawer-btn-desc">選擇之前导出的备份文件</div></div>'
         +       '</button>'
         +     '</div>'
         +     '<button class="dm-drawer-cancel" id="dm-drawer-full-cancel">取消</button>'
@@ -123,16 +123,16 @@
         +     '<div class="dm-drawer-handle"></div>'
         +     '<div class="dm-drawer-title">'
         +       '<div class="dm-drawer-title-icon" style="background:linear-gradient(135deg,#3BC8A4,#20A882);color:#fff"><i class="fas fa-comments"></i></div>'
-        +       '<div><div class="dm-drawer-title-text">聊天记录</div><div class="dm-drawer-subtitle">仅包含消息内容</div></div>'
+        +       '<div><div class="dm-drawer-title-text">聊天记录</div><div class="dm-drawer-subtitle">僅包含消息內容</div></div>'
         +     '</div>'
         +     '<div class="dm-drawer-actions">'
         +       '<button class="dm-drawer-action-btn primary" id="export-chat-btn-real" style="background:linear-gradient(135deg,#3BC8A4,#20A882);border-color:#3BC8A4">'
         +         '<div class="dm-drawer-btn-icon"><i class="fas fa-download"></i></div>'
-        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导出聊天</div><div class="dm-drawer-btn-desc">将消息记录保存为文件</div></div>'
+        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导出聊天</div><div class="dm-drawer-btn-desc">將消息记录保存為文件</div></div>'
         +       '</button>'
         +       '<button class="dm-drawer-action-btn" id="import-chat-btn-real">'
         +         '<div class="dm-drawer-btn-icon"><i class="fas fa-upload"></i></div>'
-        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导入聊天</div><div class="dm-drawer-btn-desc">从文件恢复历史消息</div></div>'
+        +         '<div class="dm-drawer-btn-text"><div class="dm-drawer-btn-title">导入聊天</div><div class="dm-drawer-btn-desc">从文件恢復历史消息</div></div>'
         +       '</button>'
         +     '</div>'
         +     '<button class="dm-drawer-cancel" id="dm-drawer-chat-cancel">取消</button>'
@@ -329,7 +329,7 @@
 
         var clearChatBtn = mc.querySelector('#clear-chat-only');
         if (clearChatBtn) clearChatBtn.addEventListener('click', function () {
-            if (!confirm('确定要清除当前会话的所有消息吗？\n\n所有设置、头像、字卡等数据将保留，仅聊天记录会被删除。\n\n此操作无法恢复！')) return;
+            if (!confirm('確定要清除當前對話的所有消息嗎？\n\n所有设置、頭貼、字卡等數據將保留，僅聊天记录會被刪除。\n\n此操作無法恢復！')) return;
             // 修复：直接赋值 let messages（window.messages 赋值不影响 let 绑定）
             messages = [];
             displayedMessageCount = typeof HISTORY_BATCH_SIZE !== 'undefined' ? HISTORY_BATCH_SIZE : 20;
@@ -344,12 +344,12 @@
 
         var clearBtn = mc.querySelector('#clear-storage');
         if (clearBtn) clearBtn.addEventListener('click', function () {
-            if (!confirm('⚠️ 确定要清空全部数据吗？\n\n所有消息、设置、字卡、头像等将被永久删除，不可恢复！')) return;
-            if (!confirm('最后确认：清空后页面将自动刷新，无法撤销，继续吗？')) return;
+            if (!confirm('⚠️ 確定要清空全部數據嗎？\n\n所有消息、设置、字卡、頭貼等將被永久刪除，不可恢復！')) return;
+            if (!confirm('最后確認：清空后頁面將自動刷新，無法撤销，繼續嗎？')) return;
             window._skipBackup = true;
             var doReset = function () {
                 localStorage.clear();
-                if (typeof showNotification === 'function') showNotification('所有数据已清空，即将刷新…', 'info', 2000);
+                if (typeof showNotification === 'function') showNotification('所有數據已清空，即將刷新…', 'info', 2000);
                 setTimeout(function () { window.location.href = window.location.pathname + '?reset=' + Date.now(); }, 2000);
             };
             window.localforage ? localforage.clear().then(doReset).catch(doReset) : doReset();
@@ -505,11 +505,11 @@ function updateStorageUsageBar() {
                 if (text) text.textContent = (ls/1024).toFixed(1) + ' KB (localStorage)';
             });
         } else {
-            if (text) text.textContent = '暂无数据';
+            if (text) text.textContent = '暫無數據';
             if (bar)  bar.style.width  = '0%';
         }
     } catch(e) {
-        if (text) text.textContent = '无法读取';
+        if (text) text.textContent = '無法讀取';
     }
 }
 
@@ -538,8 +538,8 @@ window._sendPartnerNotification = function(title, body) {
         if (!('Notification' in window)) return;
         if (Notification.permission !== 'granted') return;
         if (!document.hidden) return;
-        new Notification(title || '传讯', {
-            body: body || '对方发来了消息',
+        new Notification(title || '傳讯', {
+            body: body || '對方發來了消息',
             icon: (document.querySelector('#partner-avatar img') || {}).src,
             tag: 'partner-msg',
             renotify: true
@@ -551,31 +551,31 @@ window.handleNotifToggle = function(checkbox) {
     var statusEl = document.getElementById('notif-status-text');
     if (!('Notification' in window)) {
         checkbox.checked = false;
-        if (statusEl) statusEl.textContent = '⚠️ 您的浏览器不支持通知功能，请更换浏览器';
+        if (statusEl) statusEl.textContent = '⚠️ 您的浏览器不支持通知功能，请更換浏览器';
         return;
     }
     if (checkbox.checked) {
         Notification.requestPermission().then(function(perm) {
             if (perm === 'granted') {
-                if (statusEl) statusEl.textContent = '✅ 已开启 — 当页面在后台时，收到消息会弹出系统通知';
+                if (statusEl) statusEl.textContent = '✅ 已開啟 — 當頁面在后台時，收到消息會弹出系統通知';
                 localStorage.setItem('notifEnabled', '1');
-                try { new Notification('传讯通知已开启 ✨', { body: '你现在可以在后台收到消息提醒了', tag: 'notif-test' }); } catch(e) {}
+                try { new Notification('傳讯通知已開啟 ✨', { body: '你现在可以在后台收到消息提醒了', tag: 'notif-test' }); } catch(e) {}
             } else if (perm === 'denied') {
                 checkbox.checked = false;
-                if (statusEl) statusEl.textContent = '❌ 权限被拒绝，请自行搜索如何开启';
+                if (statusEl) statusEl.textContent = '❌ 权限被拒绝，请自行搜索如何開啟';
                 localStorage.setItem('notifEnabled', '0');
             } else {
                 checkbox.checked = false;
-                if (statusEl) statusEl.textContent = '⚠️ 未做出选择，请重试';
+                if (statusEl) statusEl.textContent = '⚠️ 未做出選擇，请重試';
                 localStorage.setItem('notifEnabled', '0');
             }
         }).catch(function() {
             checkbox.checked = false;
-            if (statusEl) statusEl.textContent = '❌ 请求权限失败，请自行搜索如何打开';
+            if (statusEl) statusEl.textContent = '❌ 请求权限失敗，请自行搜索如何打開';
             localStorage.setItem('notifEnabled', '0');
         });
     } else {
-        if (statusEl) statusEl.textContent = '已关闭 — 后台将不再弹出消息提醒';
+        if (statusEl) statusEl.textContent = '已關閉 — 后台將不再弹出消息提醒';
         localStorage.setItem('notifEnabled', '0');
     }
 };
@@ -589,10 +589,10 @@ document.addEventListener('DOMContentLoaded', function() {
     toggle.checked = enabled && granted;
     if (!statusEl) return;
     if (toggle.checked) {
-        statusEl.textContent = '✅ 已开启 — 当页面在后台时，收到消息会弹出系统通知';
+        statusEl.textContent = '✅ 已開啟 — 當頁面在后台時，收到消息會弹出系統通知';
     } else if ('Notification' in window && Notification.permission === 'denied') {
-        statusEl.textContent = '❌ 通知权限已被浏览器屏蔽，请自行搜索如何开启';
+        statusEl.textContent = '❌ 通知权限已被浏览器屏蔽，请自行搜索如何開啟';
     } else {
-        statusEl.textContent = '关闭状态 — 开启后可在后台接收消息提醒';
+        statusEl.textContent = '關閉狀態 — 開啟后可在后台接收消息提醒';
     }
 });

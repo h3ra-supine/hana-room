@@ -1,9 +1,9 @@
 /**
- * 观影阅读记录（最终完整版）
- * - 空状态不扁塌
+ * 观影阅讀记录（最终完整版）
+ * - 空狀態不扁塌
  * - 折叠功能正常
- * - 筛选按钮高亮
- * - 梦角点评延时10~60分钟，按钮常态暗，排队后亮
+ * - 筛選按钮高亮
+ * - 夢角点评延時10~60分鐘，按钮常態暗，排队后亮
  * - 移除“在看”，只保留“想看”“已看”
  * - 豆瓣式布局
  */
@@ -11,7 +11,7 @@ let watchlistData = [];
 let watchFilter = 'all';
 const watchExecuting = new Set();
 
-// ========== 数据加载与保存 ==========
+// ========== 數據載入与保存 ==========
 async function loadWatchlistData() {
     try {
         const data = await localforage.getItem(getStorageKey('watchlist'));
@@ -19,7 +19,7 @@ async function loadWatchlistData() {
         watchlistData.forEach(item => {
             if (!item.comments) item.comments = [];
             if (item.status !== '已看' && item.status !== '想看') {
-                item.status = '想看'; // 修正旧数据
+                item.status = '想看'; // 修正旧數據
             }
         });
     } catch (e) {
@@ -41,7 +41,7 @@ async function saveWatchlistData() {
     watchlistData = normalized;
 }
 
-// ========== 定时任务 ==========
+// ========== 定時任务 ==========
 function getSchedKey() { return getStorageKey('scheduledWatchComments'); }
 async function loadSched() { return (await localforage.getItem(getSchedKey())) || []; }
 async function saveSched(tasks) { await localforage.setItem(getSchedKey(), tasks); }
@@ -49,31 +49,31 @@ async function saveSched(tasks) { await localforage.setItem(getSchedKey(), tasks
 async function scheduleWatchComment(itemIndex) {
     const tasks = await loadSched();
     if (tasks.some(t => t.type === 'watchlist' && t.itemIndex === itemIndex)) {
-        showNotification('梦角的点评已经在排着队啦～', 'info');
+        showNotification('夢角的点评已经在排著队啦～', 'info');
         return;
     }
     const replies = (typeof customReplies !== 'undefined' && customReplies.length > 0)
-        ? customReplies : ['这个我也喜欢！', '我也想看看！', '推荐得好～'];
+        ? customReplies : ['這個我也喜歡！', '我也想看看！', '推荐得好～'];
 
-    // 随机抽取 1~3 条不同字卡，合并为一条消息
+    // 隨机抽取 1~3 條不同字卡，合并為一條消息
     const drawCount = Math.min(replies.length, Math.floor(Math.random() * 3) + 1);
     const shuffled = [...replies].sort(() => Math.random() - 0.5);
     const selectedTexts = shuffled.slice(0, drawCount);
-    const combinedText = selectedTexts.join(' ');  // 用空格拼接，也可换成 '｜' 或 '\n'
+    const combinedText = selectedTexts.join(' ');  // 用空格拼接，也可換成 '｜' 或 '\n'
 
-    const delay = 600000 + Math.random() * 3000000; // 10~60分钟
+    const delay = 600000 + Math.random() * 3000000; // 10~60分鐘
     const executeTime = Date.now() + delay;
     const newTask = {
         type: 'watchlist',
         itemIndex,
         executeTime,
-        text: combinedText   // 字符串，不是数组
+        text: combinedText   // 字符串，不是數组
     };
     tasks.push(newTask);
     await saveSched(tasks);
     setTimeout(() => executeWatchTask(newTask), delay);
     renderWatchlist();
-    showNotification('梦角的点评已排队，将在10分钟~1小时内送达 ✨', 'success');
+    showNotification('夢角的点评已排队，將在10分鐘~1小時內送达 ✨', 'success');
 }
 
 async function executeWatchTask(task) {
@@ -87,7 +87,7 @@ async function executeWatchTask(task) {
         if (idx === -1) return;
         if (watchlistData[task.itemIndex]) {
             if (!watchlistData[task.itemIndex].comments) watchlistData[task.itemIndex].comments = [];
-            // 兼容旧数据：如果是数组则拼接，否则直接用字符串
+            // 兼容旧數據：如果是數组則拼接，否則直接用字符串
             const commentText = Array.isArray(task.texts) 
                 ? task.texts.join(' ') 
                 : (task.text || '');
@@ -97,7 +97,7 @@ async function executeWatchTask(task) {
             });
             await saveWatchlistData();
             renderWatchlist();
-            showNotification(`「${watchlistData[task.itemIndex].title}」收到了梦角的点评 ✨`, 'success');
+            showNotification(`「${watchlistData[task.itemIndex].title}」收到了夢角的点评 ✨`, 'success');
         }
         tasks.splice(idx, 1);
         await saveSched(tasks);
@@ -123,7 +123,7 @@ async function restoreSched() {
 
 // ========== 折叠功能 ==========
 window.toggleNoteExpand = function(id) {
-    // 将原本的 `note-short-${id}` 改为 `${id}-short`
+    // 將原本的 `note-short-${id}` 改為 `${id}-short`
     const shortEl = document.getElementById(`${id}-short`);
     const fullEl = document.getElementById(`${id}-full`);
     
@@ -144,7 +144,7 @@ window.toggleNoteExpand = function(id) {
 function renderWatchlist() {
     const list = document.getElementById('watchlist-list');
     if (!list) return;
-    const partner = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '梦角';
+    const partner = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '夢角';
     const filtered = watchFilter === 'all'
         ? watchlistData
         : watchlistData.filter(item => item.status === watchFilter);
@@ -164,12 +164,12 @@ function renderWatchlist() {
             const note = item.note || '';
             const noteId = `note-${originalIndex}`; // 使用原始索引保证唯一
 
-            // 备注处理
+            // 备注處理
             let noteHtml = '';
             if (note.length > 80) {
                 noteHtml = `
                     <div class="watchlist-note" id="${noteId}-short">${note.slice(0, 80)}...
-                        <span class="note-expand" onclick="toggleNoteExpand('${noteId}')">展开全文</span>
+                        <span class="note-expand" onclick="toggleNoteExpand('${noteId}')">展開全文</span>
                     </div>
                     <div class="watchlist-note" id="${noteId}-full" style="display:none;">
                         ${note}
@@ -191,14 +191,14 @@ function renderWatchlist() {
             });
             if (commentsHtml) commentsHtml = `<div class="watchlist-comments">${commentsHtml}</div>`;
 
-            // 排队状态
+            // 排队狀態
             const hasTask = tasks.some(t => t.type === 'watchlist' && t.itemIndex === originalIndex);
             let pendingHtml = '';
             let btnClass = 'wishlist-btn comment-btn';
             if (hasTask) {
                 const t = tasks.find(t => t.type === 'watchlist' && t.itemIndex === originalIndex);
                 const m = Math.max(1, Math.round((t.executeTime - Date.now()) / 60000));
-                pendingHtml = `<div class="comment-pending">🕒 梦角的点评预计 ${m} 分钟后送达</div>`;
+                pendingHtml = `<div class="comment-pending">🕒 夢角的点评预计 ${m} 分鐘后送达</div>`;
                 btnClass += ' comment-active';
             }
 
@@ -210,15 +210,15 @@ function renderWatchlist() {
                 <div class="watchlist-info-box">
                     <div class="watchlist-info-left">
                         <div class="info-title">${icon} ${item.title}</div>
-                        <div class="info-rating">${starStr || '暂未评分'}</div>
+                        <div class="info-rating">${starStr || '暫未评分'}</div>
                     </div>
                     <span class="watchlist-tag ${statusClass}">${item.status}</span>
                 </div>
                 <div class="watchlist-footer">
-                    <span class="watchlist-date">添加于 ${dateStr}</span>
+                    <span class="watchlist-date">新增于 ${dateStr}</span>
                     <div class="watchlist-actions">
-                        <button class="wishlist-btn" onclick="editWatchlistItem(${originalIndex})">编辑</button>
-                        <button class="wishlist-btn delete" onclick="deleteWatchlistItem(${originalIndex})">删除</button>
+                        <button class="wishlist-btn" onclick="editWatchlistItem(${originalIndex})">編輯</button>
+                        <button class="wishlist-btn delete" onclick="deleteWatchlistItem(${originalIndex})">刪除</button>
                         <button class="${btnClass}" onclick="scheduleWatchComment(${originalIndex})">${partner}想说</button>
                     </div>
                 </div>
@@ -233,7 +233,7 @@ function renderWatchlist() {
 function openAddWatchlistDialog() {
     document.getElementById('watchlist-add-form').style.display = 'block';
     document.getElementById('watchlist-list').style.display = 'none';
-    document.getElementById('watchlist-add-title').textContent = '添加记录';
+    document.getElementById('watchlist-add-title').textContent = '新增记录';
     document.getElementById('watchlist-title-input').value = '';
     document.getElementById('watchlist-type-select').value = 'movie';
     document.getElementById('watchlist-status-select').innerHTML = `<option value="想看">想看</option><option value="已看">已看</option>`;
@@ -245,7 +245,7 @@ function openAddWatchlistDialog() {
 function editWatchlistItem(index) {
     const item = watchlistData[index];
     if (!item) return;
-    document.getElementById('watchlist-add-title').textContent = '编辑记录';
+    document.getElementById('watchlist-add-title').textContent = '編輯记录';
     document.getElementById('watchlist-title-input').value = item.title;
     document.getElementById('watchlist-type-select').value = item.type;
     document.getElementById('watchlist-status-select').innerHTML = `<option value="想看">想看</option><option value="已看">已看</option>`;
@@ -262,7 +262,7 @@ function cancelWatchlistForm() {
 }
 async function saveWatchlistItem() {
     const title = document.getElementById('watchlist-title-input').value.trim();
-    if (!title) { showNotification('请输入标题', 'warning'); return; }
+    if (!title) { showNotification('请輸入標題', 'warning'); return; }
     const editIndex = parseInt(document.getElementById('watchlist-edit-index').value);
     const base = editIndex >= 0 ? watchlistData[editIndex] : null;
     const item = {
@@ -279,17 +279,17 @@ async function saveWatchlistItem() {
     await saveWatchlistData();
     renderWatchlist();
     cancelWatchlistForm();
-    showNotification(editIndex >= 0 ? '记录已更新' : '记录已添加', 'success');
+    showNotification(editIndex >= 0 ? '记录已更新' : '记录已新增', 'success');
 }
 async function deleteWatchlistItem(index) {
-    if (!confirm('确定删除这条记录吗？')) return;
+    if (!confirm('確定刪除這條记录嗎？')) return;
     watchlistData.splice(index, 1);
     await saveWatchlistData();
     renderWatchlist();
-    showNotification('记录已删除', 'success');
+    showNotification('记录已刪除', 'success');
 }
 
-// ========== 筛选 ==========
+// ========== 筛選 ==========
 function setWatchFilter(filter) {
     watchFilter = filter;
     // 移除所有高亮
@@ -297,7 +297,7 @@ function setWatchFilter(filter) {
         btn.classList.remove('active');
     });
     
-    // 给对应按钮加高亮 (新增 ID 映射逻辑)
+    // 給對應按钮加高亮 (新增 ID 映射逻輯)
     let btnId = 'filter-all';
     if (filter === '想看') btnId = 'filter-wish';
     if (filter === '已看') btnId = 'filter-done';
@@ -308,7 +308,7 @@ function setWatchFilter(filter) {
     renderWatchlist();
 }
 
-// ========== 模态框打开 ==========
+// ========== 模態框打開 ==========
 async function openWatchlistModal() {
     await loadWatchlistData();
     await restoreSched();

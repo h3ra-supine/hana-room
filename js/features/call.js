@@ -383,7 +383,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
     <div class="call-inc-ring">
       <div class="call-inc-avatar" id="call-inc-avatar"><i class="fas fa-user" id="call-inc-av-icon"></i></div>
     </div>
-    <div class="call-inc-name" id="call-inc-name">对方</div>
+    <div class="call-inc-name" id="call-inc-name">對方</div>
     <div class="call-inc-sub"><span class="call-inc-sub-dot"></span><span>邀请您进行视频通话</span></div>
     <div class="call-inc-actions">
       <button class="call-inc-btn call-inc-reject" id="call-inc-reject">
@@ -430,7 +430,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
         <div class="call-av-pulse2"></div>
         <div class="call-avatar" id="call-conn-avatar"><i class="fas fa-user" id="call-conn-av-icon"></i></div>
       </div>
-      <div class="call-name" id="call-conn-name">对方</div>
+      <div class="call-name" id="call-conn-name">對方</div>
       <div style="font-size:11px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px;">
         <i class="fas fa-video" style="font-size:9px;"></i> 正在连接
       </div>
@@ -448,7 +448,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
     </div>
 
     <button class="call-util-btn" id="call-immersive-btn" title="沉浸模式"><i class="fas fa-eye-slash"></i></button>
-    <button class="call-util-btn" id="call-bg-btn" title="更换背景"><i class="fas fa-image"></i></button>
+    <button class="call-util-btn" id="call-bg-btn" title="更換背景"><i class="fas fa-image"></i></button>
     <input type="file" id="call-bg-file-input" accept="image/*,.gif">
 
     <div id="call-window-controls">
@@ -461,7 +461,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
 <div id="call-size-presets">
   <button class="call-size-btn" data-w="160" data-h="240"><i class="fas fa-compress-alt"></i>迷你</button>
   <button class="call-size-btn" data-w="220" data-h="350"><i class="fas fa-minus-square"></i>小</button>
-  <button class="call-size-btn" data-w="280" data-h="440"><i class="fas fa-square"></i>标准</button>
+  <button class="call-size-btn" data-w="280" data-h="440"><i class="fas fa-square"></i>標準</button>
   <button class="call-size-btn" data-w="360" data-h="560"><i class="fas fa-expand"></i>大</button>
 </div>
 
@@ -506,7 +506,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
         const img = document.querySelector('#partner-avatar img,[id*="partner-avatar"] img,.partner-avatar img');
         return img ? img.src : null;
     };
-    const getName = () => window.settings?.partnerName || document.getElementById('partner-name')?.textContent.trim() || '对方';
+    const getName = () => window.settings?.partnerName || document.getElementById('partner-name')?.textContent.trim() || '對方';
 
     function fillAv(avId) {
         const av = document.getElementById(avId), src = getAvSrc();
@@ -573,7 +573,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
 
     function sendCallMsg(dur) {
         if (dur < 2000) return;
-        sendCallEvent('fa-video', '视频通话已结束', fmt(dur));
+        sendCallEvent('fa-video', '视频通话已結束', fmt(dur));
     }
 
     function startCall(isPartner) {
@@ -611,9 +611,9 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
                 if (bodyEl) bodyEl.style.display = '';
                 const rejectLabels = [
                     getName() + ' 未接听',
-                    getName() + ' 正在忙，无法接听',
+                    getName() + ' 正在忙，無法接听',
                     getName() + ' 拒绝了通话',
-                    getName() + ' 暂时无法接听',
+                    getName() + ' 暫時無法接听',
                 ];
                 const lbl = rejectLabels[Math.floor(Math.random() * rejectLabels.length)];
                 sendCallEvent('fa-phone-slash', lbl, null);
@@ -654,7 +654,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
         localStorage.setItem(KEY_SIZE, JSON.stringify(S.size));
         sendCallMsg(dur);
         if (typeof showNotification === 'function' && dur > 1500)
-            showNotification(`通话结束 · ${fmt(dur)}`, 'info', 3000);
+            showNotification(`通话結束 · ${fmt(dur)}`, 'info', 3000);
         else if (typeof showNotification === 'function' && dur <= 1500 && dur > 0)
             showNotification('通话已挂断', 'info', 2000);
     }
@@ -676,10 +676,10 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
                 const myName = (typeof settings !== 'undefined' && settings.myName) || '我';
                 const partnerName = getName();
                 const rejectLabels = [
-                    `${partnerName} 的来电，${myName}未接听`,
+                    `${partnerName} 的來电，${myName}未接听`,
                     `${myName}拒绝了 ${partnerName} 的通话`,
-                    `错过了 ${partnerName} 的来电`,
-                    `${myName}暂时无法接听 ${partnerName} 的通话`,
+                    `錯過了 ${partnerName} 的來电`,
+                    `${myName}暫時無法接听 ${partnerName} 的通话`,
                 ];
                 const label = rejectLabels[Math.floor(Math.random() * rejectLabels.length)];
                 sendCallEvent('fa-phone-slash', label, null);
@@ -689,7 +689,7 @@ html:not([data-theme="dark"])[data-color-theme="black-white"] .message-sent{
                 if (!ov.classList.contains('visible')) return;
                 ov.classList.remove('visible');
                 const myName = (typeof settings !== 'undefined' && settings.myName) || '我';
-                sendCallEvent('fa-phone-slash', `${myName}未接听 ${getName()} 的来电`, null);
+                sendCallEvent('fa-phone-slash', `${myName}未接听 ${getName()} 的來电`, null);
             }, 22000);
         }
     }

@@ -1,16 +1,16 @@
 /**
- * 心愿清单 (最终版)
- * - 防重复评论
- * - 10~60分钟延时点评
- * - 空状态：“有什么想要的，全都告诉我吧～”
- * - 按钮：梦角想说（常态暗，排队后亮）
+ * 心愿清單 (最终版)
+ * - 防重覆评论
+ * - 10~60分鐘延時点评
+ * - 空狀態：“有什么想要的，全都告诉我吧～”
+ * - 按钮：夢角想说（常態暗，排队后亮）
  * - 排版优化
  */
 let wishlistData = [];
 let wishFilter = 'all';
 const wishExecuting = new Set(); // 防重入
 
-// ========== 数据 ==========
+// ========== 數據 ==========
 function loadWishlistData() {
     return localforage.getItem(getStorageKey('wishlist')).then(data => {
         wishlistData = data || [];
@@ -30,7 +30,7 @@ function saveWishlistData() {
     wishlistData = normalized;
 }
 
-// ========== 定时任务 ==========
+// ========== 定時任务 ==========
 function getSchedKey() { return getStorageKey('scheduledWishComments'); }
 async function loadSched() { return (await localforage.getItem(getSchedKey())) || []; }
 async function saveSched(tasks) { await localforage.setItem(getSchedKey(), tasks); }
@@ -38,31 +38,31 @@ async function saveSched(tasks) { await localforage.setItem(getSchedKey(), tasks
 async function scheduleWishlistComment(itemIndex) {
     const tasks = await loadSched();
     if (tasks.some(t => t.type === 'wishlist' && t.itemIndex === itemIndex)) {
-        showNotification('梦角的点评已经在排着队啦～', 'info');
+        showNotification('夢角的点评已经在排著队啦～', 'info');
         return;
     }
     const replies = (typeof customReplies !== 'undefined' && customReplies.length > 0)
-        ? customReplies : ['想要！', '这个我也喜欢！', '快加进购物车～'];
+        ? customReplies : ['想要！', '這個我也喜歡！', '快加进购物车～'];
 
-    // 随机抽取 1~3 条不同字卡，合并为一条消息
+    // 隨机抽取 1~3 條不同字卡，合并為一條消息
     const drawCount = Math.min(replies.length, Math.floor(Math.random() * 3) + 1);
     const shuffled = [...replies].sort(() => Math.random() - 0.5);
     const selectedTexts = shuffled.slice(0, drawCount);
-    const combinedText = selectedTexts.join(' ');  // 用空格拼接，也可换成 '｜' 或 '\n'
+    const combinedText = selectedTexts.join(' ');  // 用空格拼接，也可換成 '｜' 或 '\n'
 
-    const delay = 600000 + Math.random() * 3000000; // 10~60分钟
+    const delay = 600000 + Math.random() * 3000000; // 10~60分鐘
     const executeTime = Date.now() + delay;
     const newTask = {
         type: 'wishlist',
         itemIndex,
         executeTime,
-        text: combinedText   // 合并为一条消息
+        text: combinedText   // 合并為一條消息
     };
     tasks.push(newTask);
     await saveSched(tasks);
     setTimeout(() => executeWishTask(newTask), delay);
     renderWishlist();
-    showNotification('梦角的点评已排队，将在10分钟~1小时内送达 ✨', 'success');
+    showNotification('夢角的点评已排队，將在10分鐘~1小時內送达 ✨', 'success');
 }
 
 async function executeWishTask(task) {
@@ -76,7 +76,7 @@ async function executeWishTask(task) {
         if (idx === -1) return;
         if (wishlistData[task.itemIndex]) {
             if (!wishlistData[task.itemIndex].comments) wishlistData[task.itemIndex].comments = [];
-            // 兼容旧数据：如果是数组则拼接，否则直接用字符串
+            // 兼容旧數據：如果是數组則拼接，否則直接用字符串
             const commentText = Array.isArray(task.texts) 
                 ? task.texts.join(' ') 
                 : (task.text || '');
@@ -86,7 +86,7 @@ async function executeWishTask(task) {
             });
             await saveWishlistData();
             renderWishlist();
-            showNotification(`「${wishlistData[task.itemIndex].name}」收到了梦角的点评 ✨`, 'success');
+            showNotification(`「${wishlistData[task.itemIndex].name}」收到了夢角的点评 ✨`, 'success');
         }
         tasks.splice(idx, 1);
         await saveSched(tasks);
@@ -121,11 +121,11 @@ async function toggleBought(index) {
 function renderWishlist() {
     const list = document.getElementById('wishlist-list');
     if (!list) return;
-    const partner = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '梦角';
+    const partner = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '夢角';
     const filtered = wishFilter === 'all' ? wishlistData : wishlistData.filter(i => i.bought === (wishFilter === 'bought'));
 
     if (filtered.length === 0) {
-        const msg = wishFilter === 'bought' ? '暂无已购心愿' : '有什么想要的，全都告诉我吧～';
+        const msg = wishFilter === 'bought' ? '暫無已购心愿' : '有什么想要的，全都告诉我吧～';
         list.innerHTML = `<div class="empty-state">${msg}</div>`;
         return;
     }
@@ -134,7 +134,7 @@ function renderWishlist() {
         const reversed = [...filtered].reverse();
         list.innerHTML = reversed.map((item, rIdx) => {
             const idx = wishlistData.indexOf(item);
-            const price = item.price ? `¥${parseFloat(item.price).toFixed(2)}` : '暂无价格';
+            const price = item.price ? `¥${parseFloat(item.price).toFixed(2)}` : '暫無价格';
             const date = new Date(item.createdAt).toLocaleDateString('zh-CN', { month:'numeric', day:'numeric' });
 
             let commentsHtml = '';
@@ -149,7 +149,7 @@ function renderWishlist() {
             if (hasTask) {
                 const t = tasks.find(t => t.type === 'wishlist' && t.itemIndex === idx);
                 const m = Math.max(1, Math.round((t.executeTime - Date.now()) / 60000));
-                pendingHtml = `<div class="comment-pending">🕒 梦角的点评预计 ${m} 分钟后送达</div>`;
+                pendingHtml = `<div class="comment-pending">🕒 夢角的点评预计 ${m} 分鐘后送达</div>`;
                 btnClass += ' comment-active';
             }
 
@@ -166,8 +166,8 @@ function renderWishlist() {
                 <div class="wishlist-row3">
                     <label class="bought-label"><input type="checkbox" ${item.bought?'checked':''} onchange="toggleBought(${idx})">已购</label>
                     <div class="wishlist-btns">
-                        <button class="wishlist-btn" onclick="editWishlistItem(${idx})">编辑</button>
-                        <button class="wishlist-btn delete" onclick="deleteWishlistItem(${idx})">删除</button>
+                        <button class="wishlist-btn" onclick="editWishlistItem(${idx})">編輯</button>
+                        <button class="wishlist-btn delete" onclick="deleteWishlistItem(${idx})">刪除</button>
                         <button class="${btnClass}" onclick="scheduleWishlistComment(${idx})">${partner}想说</button>
                     </div>
                 </div>
@@ -182,7 +182,7 @@ function renderWishlist() {
 function openAddWishlistDialog() {
     document.getElementById('wishlist-add-form').style.display = 'block';
     document.getElementById('wishlist-list').style.display = 'none';
-    document.getElementById('wishlist-add-title').textContent = '添加心愿';
+    document.getElementById('wishlist-add-title').textContent = '新增心愿';
     document.getElementById('wishlist-name-input').value = '';
     document.getElementById('wishlist-price-input').value = '';
     document.getElementById('wishlist-note-input').value = '';
@@ -190,7 +190,7 @@ function openAddWishlistDialog() {
 }
 function editWishlistItem(index) {
     const item = wishlistData[index]; if (!item) return;
-    document.getElementById('wishlist-add-title').textContent = '编辑心愿';
+    document.getElementById('wishlist-add-title').textContent = '編輯心愿';
     document.getElementById('wishlist-name-input').value = item.name;
     document.getElementById('wishlist-price-input').value = item.price || '';
     document.getElementById('wishlist-note-input').value = item.note || '';
@@ -204,7 +204,7 @@ function cancelWishlistForm() {
 }
 function saveWishlistItem() {
     const name = document.getElementById('wishlist-name-input').value.trim();
-    if (!name) { showNotification('请输入心愿名称', 'warning'); return; }
+    if (!name) { showNotification('请輸入心愿名稱', 'warning'); return; }
     const price = document.getElementById('wishlist-price-input').value.trim();
     const note = document.getElementById('wishlist-note-input').value.trim();
     const editIndex = parseInt(document.getElementById('wishlist-edit-index').value);
@@ -220,17 +220,17 @@ function saveWishlistItem() {
     saveWishlistData();
     renderWishlist();
     cancelWishlistForm();
-    showNotification(editIndex >= 0 ? '心愿已更新' : '心愿已添加', 'success');
+    showNotification(editIndex >= 0 ? '心愿已更新' : '心愿已新增', 'success');
 }
 function deleteWishlistItem(index) {
-    if (!confirm('确定删除这个心愿吗？')) return;
+    if (!confirm('確定刪除這個心愿嗎？')) return;
     wishlistData.splice(index, 1);
     saveWishlistData();
     renderWishlist();
-    showNotification('心愿已删除', 'success');
+    showNotification('心愿已刪除', 'success');
 }
 
-// ========== 筛选 ==========
+// ========== 筛選 ==========
 function setWishFilter(filter) {
     wishFilter = filter;
     document.querySelectorAll('.wish-filter-btn').forEach(b => b.classList.remove('active'));
@@ -238,7 +238,7 @@ function setWishFilter(filter) {
     renderWishlist();
 }
 
-// ========== 模态框 ==========
+// ========== 模態框 ==========
 async function openWishlistModal() {
     await loadWishlistData();
     await restoreWishSched();

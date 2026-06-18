@@ -70,13 +70,13 @@ function saveGroupChatSettings() {
     try {
         localStorage.setItem('groupChatSettings', JSON.stringify(toSave));
     } catch(e) {
-        console.warn('groupChatSettings localStorage保存失败:', e);
+        console.warn('groupChatSettings localStorage保存失敗:', e);
     }
     if (window.localforage) {
         members.forEach(function(m) {
             if (!m.id) m.id = 'gcm_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
             localforage.setItem('gca_' + m.id, m.avatar || null).catch(function(e) {
-                console.warn('头像存储失败 id=' + m.id, e);
+                console.warn('頭貼存储失敗 id=' + m.id, e);
             });
         });
     }
@@ -86,7 +86,7 @@ function renderGroupMembersList() {
     var list = document.getElementById('group-members-list');
     if (!list) return;
     if (!groupChatSettings.members || groupChatSettings.members.length === 0) {
-        list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-secondary);font-size:13px;">暂无成员，点击添加按钮添加</div>';
+        list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-secondary);font-size:13px;">暫無成员，点击新增按钮新增</div>';
         return;
     }
     list.innerHTML = groupChatSettings.members.map(function(m, i) {
@@ -112,13 +112,13 @@ function updateGroupModeUI() {
     if (groupChatSettings.enabled) {
         pill.style.background = 'var(--accent-color)';
         knob.style.left = '22px';
-        status.textContent = '已开启 — 收到的消息随机显示成员';
+        status.textContent = '已開啟 — 收到的消息隨机顯示成员';
         displaySection.style.display = 'block';
         membersSection.style.display = 'block';
     } else {
         pill.style.background = 'var(--border-color)';
         knob.style.left = '3px';
-        status.textContent = '已关闭 — 点击开启';
+        status.textContent = '已關閉 — 点击開啟';
         displaySection.style.display = 'none';
         membersSection.style.display = 'none';
     }
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 window.openAddGroupMember = function() {
     _groupMemberAvatarDataUrl = null;
-    document.getElementById('group-member-edit-title').textContent = '添加成员';
+    document.getElementById('group-member-edit-title').textContent = '新增成员';
     document.getElementById('group-member-name-input').value = '';
     document.getElementById('group-member-edit-index').value = '';
     var preview = document.getElementById('group-member-avatar-preview');
@@ -187,7 +187,7 @@ window.openEditGroupMember = function(idx) {
     var member = groupChatSettings.members[idx];
     if (!member) return;
     _groupMemberAvatarDataUrl = member.avatar || null;
-    document.getElementById('group-member-edit-title').textContent = '编辑成员';
+    document.getElementById('group-member-edit-title').textContent = '編輯成员';
     document.getElementById('group-member-name-input').value = member.name || '';
     document.getElementById('group-member-edit-index').value = idx;
     var preview = document.getElementById('group-member-avatar-preview');
@@ -219,7 +219,7 @@ window.previewGroupMemberAvatar = function(input) {
 
 window.saveGroupMember = function() {
     var name = (document.getElementById('group-member-name-input').value || '').trim();
-    if (!name) { alert('请输入成员名字'); return; }
+    if (!name) { alert('请輸入成员名字'); return; }
     var idxVal = document.getElementById('group-member-edit-index').value;
     var member = { name: name, avatar: _groupMemberAvatarDataUrl };
     if (idxVal !== '') {
@@ -234,7 +234,7 @@ window.saveGroupMember = function() {
 };
 
 window.deleteGroupMember = function(idx) {
-    if (!confirm('确定删除该成员吗？')) return;
+    if (!confirm('確定刪除該成员嗎？')) return;
     groupChatSettings.members.splice(idx, 1);
     saveGroupChatSettings();
     renderGroupMembersList();
@@ -260,12 +260,12 @@ if (exportAllBtn) {
                     <div style="font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:4px;display:flex;align-items:center;gap:8px;">
                         <i class="fas fa-archive" style="color:var(--accent-color);font-size:14px;"></i>全量备份导出
                     </div>
-                    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">默认导出为 <strong>ZIP</strong>：<code style="font-size:11px;">backup.json</code> 仅存结构与引用，大图在 <code style="font-size:11px;">media/</code>，避免单文件 JSON 过大导致无法解析。</div>
+                    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">默認导出為 <strong>ZIP</strong>：<code style="font-size:11px;">backup.json</code> 僅存結构与引用，大圖在 <code style="font-size:11px;">media/</code>，避免單文件 JSON 過大导致無法解析。</div>
                     <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:20px;">
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_msgs" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-comments" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>聊天记录 <span style="font-size:11px;color:var(--text-secondary);">(${messages.length} 条)</span></span>
+                            <span>聊天记录 <span style="font-size:11px;color:var(--text-secondary);">(${messages.length} 條)</span></span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_settings" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
@@ -275,27 +275,27 @@ if (exportAllBtn) {
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_custom" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-reply" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>字卡 / 拍一拍 / 状态 / 格言</span>
+                            <span>字卡 / 拍一拍 / 狀態 / 格言</span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_ann" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-calendar-heart" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>纪念日 / 倒计时</span>
+                            <span>纪念日 / 倒计時</span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_themes" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-palette" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>自定义主题 / 方案</span>
+                            <span>自訂主題 / 方案</span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_dg" checked style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-sun" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>每日公告 / 心情数据</span>
+                            <span>每日公告 / 心情數據</span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-color);border-radius:12px;background:var(--primary-bg);font-size:13px;color:var(--text-primary);">
                             <input type="checkbox" id="_bk_stickers" style="accent-color:var(--accent-color);width:15px;height:15px;">
                             <i class="fas fa-sticky-note" style="color:var(--accent-color);width:16px;text-align:center;"></i>
-                            <span>表情库 <span style="font-size:11px;color:var(--text-secondary);">(默认关，勾选后去重打包)</span></span>
+                            <span>表情庫 <span style="font-size:11px;color:var(--text-secondary);">(默認關，勾選后去重打包)</span></span>
                         </label>
                     </div>
                     <div style="display:flex;gap:10px;">
@@ -323,7 +323,7 @@ if (exportAllBtn) {
                 const inclStickers = document.getElementById('_bk_stickers') && document.getElementById('_bk_stickers').checked;
 
                 if (!inclMsgs && !inclSet && !inclCustom && !inclAnn && !inclThemes && !inclDg && !inclStickers) {
-                    showNotification('请至少选择一项', 'error');
+                    showNotification('请至少選擇一项', 'error');
                     return;
                 }
                 closeBkDialog();
@@ -346,11 +346,11 @@ if (exportAllBtn) {
                         downloadFileFallback(blob, fileName);
                         if (typeof showNotification === 'function') showNotification('已导出 JSON 备份', 'success');
                     } else {
-                        if (typeof showNotification === 'function') showNotification('备份模块或函数未加载，请刷新页面', 'error');
+                        if (typeof showNotification === 'function') showNotification('备份模块或函數未載入，请刷新頁面', 'error');
                     }
                 } catch(e) {
-                    console.error('全量备份导出失败:', e);
-                    if (typeof showNotification === 'function') showNotification('导出失败，请重试', 'error');
+                    console.error('全量备份导出失敗:', e);
+                    if (typeof showNotification === 'function') showNotification('导出失敗，请重試', 'error');
                 }
             };
         });
@@ -365,13 +365,13 @@ if (importAllBtn) {
                 if (!file) return;
 
                 if (file.size > 220 * 1024 * 1024) {
-                    if (typeof showNotification === 'function') showNotification('文件过大，请检查是否是正确的备份文件', 'error');
+                    if (typeof showNotification === 'function') showNotification('文件過大，请检查是否是正確的备份文件', 'error');
                     return;
                 }
 
                 try {
                     if (typeof ChatBackup === 'undefined' || !ChatBackup.loadBackupFromFile || !ChatBackup.applyBackupToStorage) {
-                        throw new Error('备份模块未加载，请刷新页面');
+                        throw new Error('备份模块未載入，请刷新頁面');
                     }
                     var backup = await ChatBackup.loadBackupFromFile(file);
 
@@ -382,18 +382,18 @@ if (importAllBtn) {
                         backup.formatVersion === 5 ||
                         backup.localforage ||
                         backup.indexedDB;
-                    if (!okShape) throw new Error('不是有效的传讯备份文件');
+                    if (!okShape) throw new Error('不是有效的傳讯备份文件');
 
-                    if (!confirm('导入全量备份将覆盖备份文件中包含的数据（按文件内容写入）。\n\nv5 ZIP：从 media/ 还原图片；v4 JSON：从 mediaStore 还原。\n\n确定继续吗？')) return;
+                    if (!confirm('导入全量备份將覆蓋备份文件中包含的數據（按文件內容写入）。\n\nv5 ZIP：从 media/ 还原圖片；v4 JSON：从 mediaStore 还原。\n\n確定繼續嗎？')) return;
 
                     await ChatBackup.applyBackupToStorage(backup, { selective: false });
 
-                    if (typeof showNotification === 'function') showNotification('数据恢复成功，即将刷新页面应用更改', 'success', 2000);
+                    if (typeof showNotification === 'function') showNotification('數據恢復成功，即將刷新頁面應用更改', 'success', 2000);
                     setTimeout(function() { location.reload(); }, 2000);
                 } catch (err) {
-                    var msg = err && err.message ? err.message : '未知错误';
-                    if (typeof showNotification === 'function') showNotification('导入失败：' + msg, 'error', 5000);
-                    console.error('导入报错:', err);
+                    var msg = err && err.message ? err.message : '未知錯誤';
+                    if (typeof showNotification === 'function') showNotification('导入失敗：' + msg, 'error', 5000);
+                    console.error('导入报錯:', err);
                 }
             };
             document.body.appendChild(input);
@@ -465,12 +465,12 @@ window._runMsgSearch = function() {
     });
 
     if (!q && !from && !to) {
-        resultsEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-secondary);font-size:13px;">输入关键词或选择日期开始搜索</div>';
+        resultsEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-secondary);font-size:13px;">輸入關鍵词或選擇日期開始搜索</div>';
         return;
     }
 
     if (filtered.length === 0) {
-        resultsEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-secondary);font-size:13px;">未找到相关消息</div>';
+        resultsEl.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-secondary);font-size:13px;">未找到相關消息</div>';
         return;
     }
 
@@ -479,7 +479,7 @@ window._runMsgSearch = function() {
     var myAvatar = myAvatarEl ? myAvatarEl.src : '';
     var partnerAvatar = partnerAvatarEl ? partnerAvatarEl.src : '';
     var myName = (typeof settings !== 'undefined' && settings.myName) || '我';
-    var partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '对方';
+    var partnerName = (typeof settings !== 'undefined' && settings.partnerName) || '對方';
 
     function highlight(text) {
         if (!q || !text) return (text || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -525,7 +525,7 @@ window._runMsgSearch = function() {
     }).join('');
 
     resultsEl.insertAdjacentHTML('afterbegin',
-        '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;padding:0 2px;">共找到 ' + filtered.length + ' 条结果</div>'
+        '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;padding:0 2px;">共找到 ' + filtered.length + ' 條結果</div>'
     );
 };
 

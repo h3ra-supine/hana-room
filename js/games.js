@@ -17,8 +17,8 @@ function renderStatsContent() {
                 statsContent.innerHTML = `
                     <div class="stats-empty-state">
                         <div class="stats-empty-icon"><i class="fas fa-chart-pie"></i></div>
-                        <h3>暂无数据</h3>
-                        <p>多聊几句再来看看吧...</p>
+                        <h3>暫無數據</h3>
+                        <p>多聊几句再來看看吧...</p>
                     </div>`;
                 return;
             }
@@ -41,7 +41,7 @@ function renderStatsContent() {
             const myTop = getTopReplies(myMessages);
 
             const generateRankHTML = (list) => {
-                if (list.length === 0) return '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暂无数据</div>';
+                if (list.length === 0) return '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暫無數據</div>';
                 const maxVal = list[0].count;
                 return list.map((item, index) => {
                     const percent = (item.count / maxVal) * 100;
@@ -72,16 +72,16 @@ function renderStatsContent() {
                     <div class="stats-overview-grid">
                         <div class="overview-item overview-large">
                             <div class="overview-value">${messages.length}</div>
-                            <div class="overview-label">总消息数</div>
+                            <div class="overview-label">总消息數</div>
                         </div>
                         <div class="overview-row-two">
                             <div class="overview-item">
                                 <div class="overview-value">${myMessages.length}</div>
-                                <div class="overview-label">我发送的</div>
+                                <div class="overview-label">我發送的</div>
                             </div>
                             <div class="overview-item">
                                 <div class="overview-value">${partnerMessages.length}</div>
-                                <div class="overview-label">对方发送的</div>
+                                <div class="overview-label">對方發送的</div>
                             </div>
                         </div>
                         <div class="overview-row-dates">
@@ -105,14 +105,14 @@ function renderStatsContent() {
                     <div class="stats-card">
                         <div style="display:flex; gap:8px; margin-bottom:12px;">
                             <button id="stats-toggle-partner" class="stats-toggle-btn active" onclick="switchStatsView('partner')">
-                                <i class="fas fa-user-circle"></i> 对方
+                                <i class="fas fa-user-circle"></i> 對方
                             </button>
                             <button id="stats-toggle-me" class="stats-toggle-btn" onclick="switchStatsView('me')">
                                 <i class="fas fa-user"></i> 我方
                             </button>
                         </div>
                         <div class="stats-card-title" id="stats-rank-title">
-                            <i class="fas fa-user-circle"></i> 对方高频词 TOP 5
+                            <i class="fas fa-user-circle"></i> 對方高频词 TOP 5
                         </div>
                         <div class="stats-rank-list" id="stats-rank-list">
                             ${generateRankHTML(partnerTop)}
@@ -136,30 +136,30 @@ function renderStatsContent() {
             if (who === 'partner') {
                 partnerBtn.classList.add('active');
                 meBtn.classList.remove('active');
-                title.innerHTML = '<i class="fas fa-user-circle"></i> 对方高频词 TOP 5';
-                list.innerHTML = statsContent._partnerHTML || '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暂无数据</div>';
+                title.innerHTML = '<i class="fas fa-user-circle"></i> 對方高频词 TOP 5';
+                list.innerHTML = statsContent._partnerHTML || '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暫無數據</div>';
             } else {
                 meBtn.classList.add('active');
                 partnerBtn.classList.remove('active');
                 title.innerHTML = '<i class="fas fa-user"></i> 我方高频词 TOP 5';
-                list.innerHTML = statsContent._myHTML || '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暂无数据</div>';
+                list.innerHTML = statsContent._myHTML || '<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:10px;">暫無數據</div>';
             }
         };
         function renderSessionList() {
             const listContainer = DOMElements.sessionModal.list;
             if (sessionList.length === 0) {
-                listContainer.innerHTML = '<div class="stats-empty" style="padding: 20px 0;"><p>还没有会话</p></div>';
+                listContainer.innerHTML = '<div class="stats-empty" style="padding: 20px 0;"><p>还没有對話</p></div>';
                 return;
             }
             listContainer.innerHTML = sessionList.map(session => `
             <div class="session-item ${session.id === SESSION_ID ? 'active': ''}" data-id="${session.id}">
             <div class="session-info">
             <div class="session-name">${session.name}</div>
-            <div class="session-meta">创建于 ${new Date(session.createdAt).toLocaleDateString()}</div>
+            <div class="session-meta">創建于 ${new Date(session.createdAt).toLocaleDateString()}</div>
             </div>
             <div class="session-actions">
             <button class="session-action-btn rename" title="重命名"><i class="fas fa-pen"></i></button>
-            <button class="session-action-btn delete" title="删除"><i class="fas fa-trash"></i></button>
+            <button class="session-action-btn delete" title="刪除"><i class="fas fa-trash"></i></button>
             </div>
             </div>
             `).join('');
@@ -182,7 +182,7 @@ async function generateFortune() {
         if (savedData && savedData.week === weekKey) {
             fortuneData = savedData;
         }
-    } catch (e) { console.warn("读取运势失败", e); }
+    } catch (e) { console.warn("讀取运势失敗", e); }
 
 const majorCards = CONSTANTS.TAROT_CARDS;
     if (!fortuneData) {
@@ -260,7 +260,7 @@ function renderWeeklyFortune(data, majorCards) {
 
     el.innerHTML = `
         <div style="text-align:center; margin-bottom:15px; color:var(--text-secondary); font-size:12px; letter-spacing: 1px;">
-            <i class="fas fa-sparkles" style="color:var(--accent-color);"></i> 凭直觉点击翻开你的每周主牌
+            <i class="fas fa-sparkles" style="color:var(--accent-color);"></i> 凭直觉点击翻開你的每周主牌
         </div>
         
         <div class="tarot-container-3d" onclick="this.classList.toggle('flipped');">
@@ -320,12 +320,12 @@ async function renderDailyFortune(todayKey) {
         try { await localforage.setItem(storageKey, dailyData); } catch(e) {}
     }
 
-    const positionLabels = ['过去 · 根源', '现在 · 核心', '未来 · 启示'];
+    const positionLabels = ['過去 · 根源', '现在 · 核心', '未來 · 啟示'];
     const positionColors = ['rgba(var(--accent-color-rgb),0.6)', 'var(--accent-color)', 'rgba(var(--accent-color-rgb),0.8)'];
 
     el.innerHTML = `
         <div style="text-align:center; margin-bottom:14px; color:var(--text-secondary); font-size:12px; letter-spacing:1px;">
-            <i class="fas fa-moon" style="color:var(--accent-color);"></i> ${new Date().toLocaleDateString('zh-CN', {month:'long',day:'numeric'})} · 三牌展开
+            <i class="fas fa-moon" style="color:var(--accent-color);"></i> ${new Date().toLocaleDateString('zh-CN', {month:'long',day:'numeric'})} · 三牌展開
         </div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
             ${dailyData.cards.map((card, i) => `
@@ -349,14 +349,14 @@ async function renderDailyFortune(todayKey) {
             `).join('')}
         </div>
       <div style="margin-bottom:10px;">
-            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;font-weight:500;">✍️ 今日解读</div>
-            <textarea id="daily-fortune-notes" placeholder="写下你对今日牌阵的感悟..." style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--border-color);border-radius:10px;background:var(--primary-bg);color:var(--text-primary);font-size:12px;font-family:var(--font-family);resize:vertical;min-height:72px;outline:none;transition:border 0.18s;line-height:1.6;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='var(--border-color)'">${(function(){try{return localStorage.getItem('dailyFortuneNotes_'+todayKey)||''}catch(e){return ''}}())}</textarea>
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;font-weight:500;">✍️ 今日解讀</div>
+            <textarea id="daily-fortune-notes" placeholder="写下你對今日牌阵的感悟..." style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--border-color);border-radius:10px;background:var(--primary-bg);color:var(--text-primary);font-size:12px;font-family:var(--font-family);resize:vertical;min-height:72px;outline:none;transition:border 0.18s;line-height:1.6;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='var(--border-color)'">${(function(){try{return localStorage.getItem('dailyFortuneNotes_'+todayKey)||''}catch(e){return ''}}())}</textarea>
             <div style="display:flex;justify-content:flex-end;margin-top:4px;">
                 <button onclick="(function(){var t=document.getElementById('daily-fortune-notes');try{localStorage.setItem('dailyFortuneNotes_'+'${todayKey}',t.value);}catch(e){}this.textContent='已保存 ✓';var self=this;setTimeout(function(){self.textContent='保存';},1500);}).call(this)" style="font-size:11px;padding:4px 12px;border:1.5px solid var(--accent-color);border-radius:8px;background:transparent;color:var(--accent-color);cursor:pointer;font-family:var(--font-family);">保存</button>
             </div>
         </div>
         <div style="font-size:11px;color:var(--text-secondary);text-align:center;padding:8px;background:rgba(var(--accent-color-rgb),0.05);border-radius:8px;">
-            <i class="fas fa-sync-alt" style="color:var(--accent-color);margin-right:4px;"></i>每日零时自动更新 · 点击牌背翻开查看解读
+            <i class="fas fa-sync-alt" style="color:var(--accent-color);margin-right:4px;"></i>每日零時自動更新 · 点击牌背翻開查看解讀
         </div>
     `;
 }
@@ -365,45 +365,45 @@ let lenormandSystem = 36;
 let lenormandCount = 1;
 
 const LENORMAND_CARDS_40 = [
-    { num: 1, name: "骑士", icon: "🏇", keyword: "消息·速度", meaning: "快速到来的消息，行动迅速，使者，短途旅行。" },
-    { num: 2, name: "四叶草", icon: "🍀", keyword: "幸运·机遇", meaning: "小幸运，偶然的好运，短暂的喜悦，乐观面对生活。" },
-    { num: 3, name: "帆船", icon: "⛵", keyword: "旅行·方向", meaning: "旅行，冒险，追寻目标，人生的航向。" },
-    { num: 4, name: "房屋", icon: "🏠", keyword: "家庭·安稳", meaning: "家，稳定，安全感，家庭关系，房产。" },
+    { num: 1, name: "骑士", icon: "🏇", keyword: "消息·速度", meaning: "快速到來的消息，行動迅速，使者，短途旅行。" },
+    { num: 2, name: "四叶草", icon: "🍀", keyword: "幸运·机遇", meaning: "小幸运，偶然的好运，短暫的喜悦，樂观面對生活。" },
+    { num: 3, name: "帆船", icon: "⛵", keyword: "旅行·方向", meaning: "旅行，冒险，追寻目標，人生的航向。" },
+    { num: 4, name: "房屋", icon: "🏠", keyword: "家庭·安稳", meaning: "家，稳定，安全感，家庭關系，房产。" },
     { num: 5, name: "大树", icon: "🌳", keyword: "健康·根基", meaning: "健康，生命力，成长，根基，长久稳固。" },
-    { num: 6, name: "乌云", icon: "☁️", keyword: "困惑·障碍", meaning: "困惑，不确定，暂时的阴霾，需要耐心等待。" },
+    { num: 6, name: "乌云", icon: "☁️", keyword: "困惑·障碍", meaning: "困惑，不確定，暫時的阴霾，需要耐心等待。" },
     { num: 7, name: "蛇", icon: "🐍", keyword: "诱惑·迂回", meaning: "竞争者，诱惑，迂回的道路，复杂的女性。" },
-    { num: 8, name: "棺材", icon: "⚰️", keyword: "结束·转变", meaning: "结束，转变，某事告一段落，低落期，疾病。" },
-    { num: 9, name: "花束", icon: "💐", keyword: "礼物·喜悦", meaning: "礼物，惊喜，喜悦，美好的关系，感激之情。" },
-    { num: 10, name: "镰刀", icon: "🌾", keyword: "决断·收割", meaning: "突然的决定，危险，收割，结束，手术。" },
-    { num: 11, name: "鞭子", icon: "⚡", keyword: "争执·激情", meaning: "争论，冲突，重复，激情，体育运动。" },
-    { num: 12, name: "鸟儿", icon: "🐦", keyword: "对话·焦虑", meaning: "对话，流言，消息，焦虑，一对情侣。" },
-    { num: 13, name: "孩童", icon: "🧒", keyword: "新开始·纯真", meaning: "新的开始，纯真，孩子，小事，新鲜感。" },
+    { num: 8, name: "棺材", icon: "⚰️", keyword: "結束·转变", meaning: "結束，转变，某事告一段落，低落期，疾病。" },
+    { num: 9, name: "花束", icon: "💐", keyword: "礼物·喜悦", meaning: "礼物，惊喜，喜悦，美好的關系，感激之情。" },
+    { num: 10, name: "镰刀", icon: "🌾", keyword: "决断·收割", meaning: "突然的决定，危险，收割，結束，手术。" },
+    { num: 11, name: "鞭子", icon: "⚡", keyword: "争執·激情", meaning: "争论，冲突，重覆，激情，體育运動。" },
+    { num: 12, name: "鸟儿", icon: "🐦", keyword: "對话·焦虑", meaning: "對话，流言，消息，焦虑，一對情侣。" },
+    { num: 13, name: "孩童", icon: "🧒", keyword: "新開始·纯真", meaning: "新的開始，纯真，孩子，小事，新鲜感。" },
     { num: 14, name: "狐狸", icon: "🦊", keyword: "狡猾·工作", meaning: "狡猾，策略，工作，谨防欺骗，自我保护。" },
-    { num: 15, name: "熊", icon: "🐻", keyword: "力量·权威", meaning: "强大的力量，老板，财务，母性，保护者。" },
-    { num: 16, name: "星星", icon: "⭐", keyword: "希望·指引", meaning: "希望，梦想，灵感，指引，清晰，美好未来。" },
-    { num: 17, name: "鹳鸟", icon: "🕊️", keyword: "变化·移动", meaning: "变化，移动，适应，新的生活阶段，迁徙。" },
+    { num: 15, name: "熊", icon: "🐻", keyword: "力量·权威", meaning: "強大的力量，老板，财务，母性，保护者。" },
+    { num: 16, name: "星星", icon: "⭐", keyword: "希望·指引", meaning: "希望，夢想，灵感，指引，清晰，美好未來。" },
+    { num: 17, name: "鹳鸟", icon: "🕊️", keyword: "变化·移動", meaning: "变化，移動，适應，新的生活阶段，迁徙。" },
     { num: 18, name: "狗", icon: "🐕", keyword: "友谊·忠诚", meaning: "忠诚的朋友，友谊，可靠，支持，宠物。" },
     { num: 19, name: "高塔", icon: "🏰", keyword: "孤独·机构", meaning: "孤独，边界，机构，官方，距离，自我保护。" },
-    { num: 20, name: "花园", icon: "🌺", keyword: "社交·公众", meaning: "社交场合，公众，聚会，开放的空间。" },
+    { num: 20, name: "花园", icon: "🌺", keyword: "社交·公众", meaning: "社交场合，公众，聚會，開放的空間。" },
     { num: 21, name: "山丘", icon: "⛰️", keyword: "障碍·挑战", meaning: "障碍，挑战，延迟，竞争，需要攀越的困难。" },
-    { num: 22, name: "十字路口", icon: "🛤️", keyword: "选择·方向", meaning: "选择，岔路，可能性，多条道路，决策时刻。" },
+    { num: 22, name: "十字路口", icon: "🛤️", keyword: "選擇·方向", meaning: "選擇，岔路，可能性，多條道路，决策時刻。" },
     { num: 23, name: "老鼠", icon: "🐀", keyword: "损耗·压力", meaning: "损失，压力，焦虑，偷走，逐渐减少，担忧。" },
-    { num: 24, name: "心", icon: "❤️", keyword: "爱情·感情", meaning: "爱，感情，关怀，真心，情感的核心。" },
+    { num: 24, name: "心", icon: "❤️", keyword: "愛情·感情", meaning: "愛，感情，關怀，真心，情感的核心。" },
     { num: 25, name: "指环", icon: "💍", keyword: "承诺·契约", meaning: "承诺，契约，婚姻，合作，循环往复。" },
     { num: 26, name: "书", icon: "📚", keyword: "秘密·知识", meaning: "秘密，知识，学习，隐藏的信息，需要深入了解。" },
     { num: 27, name: "信件", icon: "✉️", keyword: "沟通·文件", meaning: "通讯，文件，信息，书面合同，重要的消息。" },
-    { num: 28, name: "男士", icon: "👨", keyword: "男性·当事人", meaning: "主要男性人物，男性提问者或重要男性。" },
-    { num: 29, name: "女士", icon: "👩", keyword: "女性·当事人", meaning: "主要女性人物，女性提问者或重要女性。" },
+    { num: 28, name: "男士", icon: "👨", keyword: "男性·當事人", meaning: "主要男性人物，男性提問者或重要男性。" },
+    { num: 29, name: "女士", icon: "👩", keyword: "女性·當事人", meaning: "主要女性人物，女性提問者或重要女性。" },
     { num: 30, name: "百合", icon: "🌸", keyword: "纯洁·平静", meaning: "纯洁，平静，和谐，成熟的感情，高尚的品格。" },
-    { num: 31, name: "太阳", icon: "☀️", keyword: "成功·活力", meaning: "成功，活力，快乐，温暖，光明，积极能量。" },
-    { num: 32, name: "月亮", icon: "🌙", keyword: "荣誉·直觉", meaning: "荣誉，名声，直觉，情感波动，创造力，梦境。" },
-    { num: 33, name: "钥匙", icon: "🔑", keyword: "答案·解锁", meaning: "答案，解决方案，重要发现，开启新的可能。" },
-    { num: 34, name: "鱼", icon: "🐟", keyword: "财富·流动", meaning: "财富，生意，流动，丰盛，商业活动，资源。" },
-    { num: 35, name: "锚", icon: "⚓", keyword: "稳定·坚持", meaning: "稳定，坚持，目标，长期，踏实，工作。" },
-    { num: 36, name: "十字架", icon: "✝️", keyword: "命运·担当", meaning: "命运，责任，痛苦，信仰，接受，精神使命。" },
-    { num: 37, name: "灵体", icon: "💭", keyword: "高我·感受", meaning: "直觉，感受，觉察，因果规律，灵魂伴侣，。" },
+    { num: 31, name: "太阳", icon: "☀️", keyword: "成功·活力", meaning: "成功，活力，快樂，温暖，光明，积极能量。" },
+    { num: 32, name: "月亮", icon: "🌙", keyword: "荣誉·直觉", meaning: "荣誉，名声，直觉，情感波動，創造力，夢境。" },
+    { num: 33, name: "钥匙", icon: "🔑", keyword: "答案·解锁", meaning: "答案，解决方案，重要發现，開啟新的可能。" },
+    { num: 34, name: "鱼", icon: "🐟", keyword: "财富·流動", meaning: "财富，生意，流動，丰盛，商业活動，资源。" },
+    { num: 35, name: "锚", icon: "⚓", keyword: "稳定·坚持", meaning: "稳定，坚持，目標，长期，踏實，工作。" },
+    { num: 36, name: "十字架", icon: "✝️", keyword: "命运·担當", meaning: "命运，责任，痛苦，信仰，接受，精神使命。" },
+    { num: 37, name: "灵體", icon: "💭", keyword: "高我·感受", meaning: "直觉，感受，觉察，因果规律，灵魂伴侣，。" },
     { num: 38, name: "香炉", icon: "⚖️", keyword: "清除·归零", meaning: "清除，净化，消散，弥漫，清净之地，氛围感。" },
-    { num: 39, name: "床", icon: "🛏", keyword: "舒适·休息", meaning: "睡觉，回避，躺平，舒适，卧室，性关系。" },
+    { num: 39, name: "床", icon: "🛏", keyword: "舒适·休息", meaning: "睡觉，回避，躺平，舒适，卧室，性關系。" },
     { num: 40, name: "市场", icon: "🏪", keyword: "交易·工作", meaning: "工作，交易，维护，运营，势均力敌，出去游玩。" }
 ];
 
@@ -427,7 +427,7 @@ function setLenormandCount(n) {
 function updateLenoNumDesc(n) {
     const desc = document.getElementById('leno-num-desc');
     if (!desc) return;
-    if (n === 1) desc.textContent = '单张牌 · 直达答案';
+    if (n === 1) desc.textContent = '單张牌 · 直达答案';
     else if (n === 3) desc.textContent = '三张牌 · 洞察全局';
 }
 
@@ -489,17 +489,17 @@ function startLenormandDraw() {
         const n0 = drawn[0].name, n1 = drawn[1].name, n2 = drawn.length >= 3 ? drawn[2].name : '';
         
         const templates3 = [
-            `「${n0}」的能量如同${m0}的底色，与「${n1}」相互呼应；「${n2}」则带来${m2}的质感。三张牌的能量流动，共同编织出一段关于${keywords}的故事。`,
-            `星盘之上，「${n0}」、「${n1}」、「${n2}」三张牌依次展开——各自携带的能量在此汇聚，悄悄低语。${keywords}，是此刻需要关注的核心能量。`,
-            `「${n0}」与「${n1}」、「${n2}」共同呈现：${m0}的力量与${m2}的方向在这里交织，等待你迈出那一步。愿三张牌的能量，成为你此刻的指引。`,
-            `三张牌共同呈现了一段旅程：「${n0}」、「${n1}」、「${n2}」依次展开，${keywords}的主题贯穿其中，指引着前行的方向。`,
-            `宇宙借${energies}的能量，向你传递信息：${m0}的力量与${m2}的可能性已悄然开启，请相信这段旅程有其深意。`
+            `「${n0}」的能量如同${m0}的底色，与「${n1}」相互呼應；「${n2}」則带來${m2}的质感。三张牌的能量流動，共同編织出一段關于${keywords}的故事。`,
+            `星盘之上，「${n0}」、「${n1}」、「${n2}」三张牌依次展開——各自携带的能量在此汇聚，悄悄低语。${keywords}，是此刻需要關注的核心能量。`,
+            `「${n0}」与「${n1}」、「${n2}」共同呈现：${m0}的力量与${m2}的方向在這裡交织，等待你迈出那一步。愿三张牌的能量，成為你此刻的指引。`,
+            `三张牌共同呈现了一段旅程：「${n0}」、「${n1}」、「${n2}」依次展開，${keywords}的主題贯穿其中，指引著前行的方向。`,
+            `宇宙借${energies}的能量，向你傳递信息：${m0}的力量与${m2}的可能性已悄然開啟，请相信這段旅程有其深意。`
         ];
         const templates2 = [
-            `「${n0}」与「${n1}」的能量相遇，${keywords}的主题在此交汇。${m0}的力量遇见了新的可能，共同描绘出当下局势的面貌。`,
-            `两张牌携手而来：「${n0}」带着${m0}的底色，「${n1}」带来新的视角。它们共同指向一个关于${keywords}的答案，等待你细细品味。`,
-            `${energies}——两种能量在你的问题上留下印记。${m0}与对方的能量相互作用，当前局面因此充满了${keywords}的质感。静下心来，答案已在其中。`,
-            `牌与牌之间总有呼应。「${n0}」和「${n1}」的组合，像是宇宙特意为你排列的密码，${keywords}便是解读这段缘分的钥匙。`
+            `「${n0}」与「${n1}」的能量相遇，${keywords}的主題在此交汇。${m0}的力量遇见了新的可能，共同描绘出當下局势的面貌。`,
+            `两张牌携手而來：「${n0}」带著${m0}的底色，「${n1}」带來新的视角。它们共同指向一個關于${keywords}的答案，等待你细细品味。`,
+            `${energies}——两种能量在你的問題上留下印记。${m0}与對方的能量相互作用，當前局面因此充滿了${keywords}的质感。静下心來，答案已在其中。`,
+            `牌与牌之間总有呼應。「${n0}」和「${n1}」的组合，像是宇宙特意為你排列的密码，${keywords}便是解讀這段缘分的钥匙。`
         ];
         
         const templates = drawn.length === 3 ? templates3 : templates2;
@@ -507,7 +507,7 @@ function startLenormandDraw() {
         
         synthesisHTML = `
         <div class="lenormand-synthesis">
-            <div class="lenormand-synthesis-title">✦ 综合解读</div>
+            <div class="lenormand-synthesis-title">✦ 综合解讀</div>
             ${chosenText}
         </div>`;
     }
@@ -517,7 +517,7 @@ function startLenormandDraw() {
     document.getElementById('lenormand-result').innerHTML = `
         ${questionDisplay}
         <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-bottom:12px;">
-            <i class="fas fa-moon"></i> 雷诺曼轻声说 · 爱能克服远距离
+            <i class="fas fa-moon"></i> 雷诺曼轻声说 · 愛能克服远距离
         </div>
         <div class="lenormand-cards-row">${cardsHTML}</div>
         ${synthesisHTML}
@@ -528,89 +528,89 @@ function startLenormandDraw() {
     document.getElementById('lenormand-reset-btn').style.display = '';
 
     const lCards = drawn.map(c => ({ name: c.name, keyword: c.keyword, position: '', isReversed: false, meaning: c.meaning }));
-    saveDiviHistory({ type: `雷诺曼${lenormandCount === 1 ? '单张' : '三张'}`, question, cards: lCards });
+    saveDiviHistory({ type: `雷诺曼${lenormandCount === 1 ? '單张' : '三张'}`, question, cards: lCards });
 }
 
 const ALL_78_TAROT_CARDS = [
-    { name: "愚人", num: "0", type: "major", eng: "The Fool", keyword: "流浪", upright: "全新的开始、冒险精神、天真无邪、活在当下、无限可能、信任直觉、大胆尝试、不受约束", reversed: "愚蠢的决定、鲁莽行事、逃避责任、犹豫不决、缺乏方向感、错失良机、不切实际", img: "https://i.postimg.cc/hGv9scYL/96e54bea7c980b53d1f2904d6de1139b.jpg" },
-    { name: "魔术师", num: "I", type: "major", eng: "The Magician", keyword: "创造", upright: "创造力爆发、技能娴熟、意志力强大、化腐朽为神奇、行动力强、专注目标、资源整合、自信满满", reversed: "欺骗手段、操纵他人、能力未充分发挥、意图不纯、缺乏自信、拖延行动、滥用天赋", img: "https://i.postimg.cc/156PgF5Q/bb1a94f3f1b8beaae766b320d766ff7b.jpg" },
-    { name: "女祭司", num: "II", type: "major", eng: "The High Priestess", keyword: "智慧", upright: "直觉敏锐、潜意识觉醒、神秘力量、内在智慧、静待时机、倾听内心、保持沉默、精神觉醒", reversed: "秘密暴露、压抑直觉、信息隐藏、非理性判断、抗拒内在声音、表面化、情感封闭", img: "https://i.postimg.cc/Vs2mLg1z/522ea5704ba75a6b17a2bd1ad94c7843.jpg" },
-    { name: "女帝", num: "III", type: "major", eng: "The Empress", keyword: "丰收", upright: "丰饶富足、母性光辉、自然力量、感官享受、创造力旺盛、孕育新生、艺术灵感、爱与关怀", reversed: "过度依赖、创意阻塞、过分保护、忽视自我需求、创造力枯竭、情感空虚、放纵", img: "https://i.postimg.cc/FFwNspmX/94c11c30f386c5f3b307fb73e931e0ff.jpg" },
-    { name: "皇帝", num: "IV", type: "major", eng: "The Emperor", keyword: "支配", upright: "权威力量、结构秩序、控制能力、稳定可靠、父亲形象、领导才能、理性决策、建立规则", reversed: "专横跋扈、刚愎自用、滥用权力、缺乏弹性、控制欲过强、优柔寡断、失去威信", img: "https://i.postimg.cc/c1P04hWj/acc86a61cbac497830cc9b5e3f5eedbf.jpg" },
-    { name: "教皇", num: "V", type: "major", eng: "The Hierophant", keyword: "援助", upright: "传统价值、信仰力量、教导他人、精神指引、遵循制度、寻求导师、群体归属、仪式感", reversed: "叛逆传统、个人信仰觉醒、突破规范、独立思想、质疑权威、脱离束缚、寻找新路", img: "https://i.postimg.cc/L4G26DSb/45bd1da5e8e05458ac85deba2dcf1b4c.jpg" },
-    { name: "恋人", num: "VI", type: "major", eng: "The Lovers", keyword: "结合", upright: "真爱降临、和谐关系、价值观选择、灵魂伴侣、情感连接、吸引力强烈、重要抉择、平衡", reversed: "关系失衡、误判对方、价值观冲突、分离危机、犹豫不决、情感考验、选择困难", img: "https://i.postimg.cc/tR8pCkbv/c8e193de2db78acd8d6b0f4b94ceb9eb.jpg" },
-    { name: "战车", num: "VII", type: "major", eng: "The Chariot", keyword: "胜利", upright: "意志力坚定、胜利在望、决心强大、自我掌控、勇往直前、克服障碍、明确目标、自信", reversed: "失去控制、方向迷失、挫败感强、固执己见、内在冲突、停滞不前、缺乏自律", img: "https://i.postimg.cc/XNt47LW2/9952b0b90e242125af82412d43a3ddfc.jpg" },
-    { name: "力量", num: "VIII", type: "major", eng: "Strength", keyword: "意志", upright: "勇气可嘉、耐心等待、内在力量、温柔坚定、同理心强、情绪管理、化解冲突、自信", reversed: "自我怀疑、软弱无力、压抑内在力量、失去信心、恐惧支配、情绪失控、退缩", img: "https://i.postimg.cc/SQHkNd4G/bbf5a7098702778a0d3f96a7f8ff356e.jpg" },
-    { name: "隐士", num: "IX", type: "major", eng: "The Hermit", keyword: "探索", upright: "内省深思、孤独旅程、寻求真理、内在指引、智慧积累、自我探索、独处需要、导师", reversed: "孤立无援、拒绝帮助、过度孤独、逃避现实、与社会脱节、封闭自我、不愿成长", img: "https://i.postimg.cc/2j1CDJst/28e4666f91395d530d5e2e754edf723d.jpg" },
-    { name: "命运之轮", num: "X", type: "major", eng: "Wheel of Fortune", keyword: "轮回", upright: "命运转折、循环往复、好运降临、因果报应、机遇来临、顺势而为、变化将至、意外", reversed: "逆境来袭、抗拒改变、恶性循环、运气不佳、错失良机、无法掌控、命运捉弄", img: "https://i.postimg.cc/59XfVGhk/794c115c0d699838ca5be1775e93ad20.jpg" },
-    { name: "正义", num: "XI", type: "major", eng: "Justice", keyword: "均衡", upright: "公正裁决、真相大白、因果报应、法律事务、诚实守信、平衡判断、责任承担、公平", reversed: "不公正待遇、逃避责任、不诚实行为、法律纠纷、失衡状态、偏见歧视、后果", img: "https://i.postimg.cc/v84GsjJX/1be9b7793332da671dd8843bc13134a4.jpg" },
-    { name: "倒吊人", num: "XII", type: "major", eng: "The Hanged Man", keyword: "奉献", upright: "牺牲精神、新视角看问题、等待时机、放下执念、顿悟时刻、换位思考、暂停", reversed: "拖延症、无谓牺牲、停滞不前、抗拒改变、无法放手、固执己见、错失顿悟", img: "https://i.postimg.cc/XNrnbhRg/55b46df567a1b9a4c4e6d3e8c90f8114.jpg" },
-    { name: "死神", num: "XIII", type: "major", eng: "Death", keyword: "结束", upright: "结束与开始、转变来临、重生机会、放手过去、蜕变成长、不可抗拒的变化、新生", reversed: "抗拒改变、无法放手、腐朽停滞、恐惧新生、固执不变、拒绝结束、拖延", img: "https://i.postimg.cc/G34bCNWk/f9f117b116ed89070375ff8b2b8f2906.jpg" },
-    { name: "节制", num: "XIV", type: "major", eng: "Temperance", keyword: "净化", upright: "平衡之道、适度原则、耐心等待、调和矛盾、中庸智慧、情绪管理、调和", reversed: "失衡状态、过度放纵、缺乏耐心、极端行为、矛盾激化、无法调和、冲动", img: "https://i.postimg.cc/HWrTgKqX/f6bba5a04896b1eafd85e4b414e5e7fe.jpg" },
-    { name: "恶魔", num: "XV", type: "major", eng: "The Devil", keyword: "诱惑", upright: "束缚关系、物质主义、欲望诱惑、沉迷享乐、阴暗面显现、执着成瘾、被困", reversed: "解脱束缚、重获自由、自我觉醒、放下执念、摆脱控制、认清真相、解放", img: "https://i.postimg.cc/ZYWJSgG9/0193aa497922eb37bdef24da7e82fc5c.jpg" },
-    { name: "高塔", num: "XVI", type: "major", eng: "The Tower", keyword: "毁灭", upright: "突变降临、混乱局面、启示觉醒、破坏重建、真相大白、意外打击、崩塌", reversed: "延迟变化、避免灾难、内在崩溃、抗拒真相、恐惧改变、压抑爆发、缓慢", img: "https://i.postimg.cc/RCWvB8kW/b3aa6bb2075c9333cd2fe88ffe6b8845.jpg" },
-    { name: "星星", num: "XVII", type: "major", eng: "The Star", keyword: "希望", upright: "希望之光、灵感涌现、平静安宁、治愈能量、信念坚定、心灵指引、乐观", reversed: "绝望情绪、失去信仰、悲观消极、灵感枯竭、信心动摇、迷茫无助、失望", img: "https://i.postimg.cc/fWVMNFGy/efc1373d89e1fb57fd39ba46809a5d6e.jpg" },
-    { name: "月亮", num: "XVIII", type: "major", eng: "The Moon", keyword: "不安", upright: "幻觉迷惑、恐惧心理、焦虑情绪、潜意识浮现、不确定性、梦境启示、直觉", reversed: "恐惧消散、真相浮现、走出迷惘、看清现实、克服焦虑、方向明确、稳定", img: "https://i.postimg.cc/PfCdjcg5/f91356263746aaf0574a4074b5c75a71.jpg" },
-    { name: "太阳", num: "XIX", type: "major", eng: "The Sun", keyword: "生命", upright: "快乐洋溢、成功在望、活力充沛、清晰明朗、正能量满满、积极向上、成就", reversed: "悲观情绪、自我怀疑、短暂挫折、快乐受阻、缺乏自信、阴霾笼罩、暂时", img: "https://i.postimg.cc/NF3JqL3t/cc7920c1085e317299e6022f7c11418f.jpg" },
-    { name: "审判", num: "XX", type: "major", eng: "Judgement", keyword: "复活", upright: "复活重生、觉醒时刻、号召来临、重要决定、自我评价、因果报应、召唤", reversed: "自我怀疑、拒绝接受审判、过去纠缠、逃避责任、后悔自责、无法觉醒", img: "https://i.postimg.cc/ZnG7t01X/2af3b253975f72db648372f5f67b19c8.jpg" },
-    { name: "世界", num: "XXI", type: "major", eng: "The World", keyword: "达成", upright: "完成圆满、整合统一、成就达成、世界在脚下、旅途终点、成功实现、圆满", reversed: "未完成事项、拖延症、缺乏完结感、停滞不前、未能整合、遗憾残留", img: "https://i.postimg.cc/tJKSQ7LD/7f69519939b241e131dbd58d7bb8b648.jpg" },
-    { name: "权杖一", num: "Ace", type: "wands", eng: "Ace of Wands", keyword: "灵感", upright: "新灵感迸发、创意火花、激情开始、行动欲望、创业精神、能量涌现、新项目", reversed: "创意受阻、缺乏动力、计划搁浅、拖延行动、热情消退、不敢开始", img: "https://i.postimg.cc/8zh3GBk9/ed2ce5320ab2882ead4f42a9492923ae.jpg" },
-    { name: "权杖二", num: "2", type: "wands", eng: "Two of Wands", keyword: "规划", upright: "规划未来、展望远方、个人力量、决策时刻、探索可能、离开舒适区、勇敢", reversed: "恐惧未知、缺乏计划、自我设限、犹豫不决、停滞不前、害怕改变", img: "https://i.postimg.cc/pLD7vYVq/181ffcef5e2caec52135f3fd3bb60e60.jpg" },
-    { name: "权杖三", num: "3", type: "wands", eng: "Three of Wands", keyword: "扩展", upright: "扩展视野、远见卓识、探索精神、等待成果、贸易合作、海外机会、领导", reversed: "障碍出现、延迟到来、预期未达、合作受阻、远见不足、耐心缺失", img: "https://i.postimg.cc/XYwhWcNk/170261009cbe95510da1b5ab7c3ecdcc.jpg" },
-    { name: "权杖四", num: "4", type: "wands", eng: "Four of Wands", keyword: "庆典", upright: "庆祝时刻、稳定基础、家庭幸福、里程碑达成、和谐团聚、安居乐业、丰收", reversed: "不稳定状态、家庭矛盾、延迟庆祝、基础动摇、和谐被打破、暂缓", img: "https://i.postimg.cc/VkjTwBsq/a4480049b7630cec92c1245db9b65035.jpg" },
-    { name: "权杖五", num: "5", type: "wands", eng: "Five of Wands", keyword: "竞争", upright: "竞争激烈、冲突不断、挑战重重、意见分歧、斗争状态、能量争夺、混乱", reversed: "内部冲突、避免对抗、达成协议、和解可能、放下争执、寻求共识", img: "https://i.postimg.cc/zGnMNSDn/71341bdf2261a50098c9cf5b4763e238.jpg" },
-    { name: "权杖六", num: "6", type: "wands", eng: "Six of Wands", keyword: "凯旋", upright: "胜利凯旋、获得认可、成功喜悦、公众赞誉、自信满满、领导地位、好消息", reversed: "私下的成功、不稳定的成功、傲慢自大、失去支持、期待落空、延迟", img: "https://i.postimg.cc/0yp3vd5m/02c1bb07bb55c9c7ad18daea4ea4732a.jpg" },
-    { name: "权杖七", num: "7", type: "wands", eng: "Seven of Wands", keyword: "坚守", upright: "防御姿态、坚守立场、面对挑战、坚持信念、不畏艰难、迎难而上、勇气", reversed: "放弃抵抗、被压倒、自我怀疑、无力应对、屈服压力、退缩逃避", img: "https://i.postimg.cc/Mpy4wbZB/b2437558d88e7ad755ab686ca5c16f44.jpg" },
-    { name: "权杖八", num: "8", type: "wands", eng: "Eight of Wands", keyword: "速度", upright: "迅速行动、进展加速、旅行将至、消息传来、能量释放、快速发展、冲刺", reversed: "延误延迟、等待过程、障碍出现、计划受阻、缓慢进展、消息迟到", img: "https://i.postimg.cc/sgp8z9fv/8dedf2bca5a629d0778f1260d812868f.jpg" },
-    { name: "权杖九", num: "9", type: "wands", eng: "Nine of Wands", keyword: "坚韧", upright: "坚韧不拔、弹性恢复、最后挑战、边界意识、谨慎戒备、准备迎战、耐力", reversed: "偏执多疑、顽固不化、不愿妥协、防卫过度、精疲力竭、被迫放弃", img: "https://i.postimg.cc/13pTScRt/79248609ebe669bfdbbf0bb8a6f3baf4.jpg" },
-    { name: "权杖十", num: "10", type: "wands", eng: "Ten of Wands", keyword: "重担", upright: "责任过重、负担压力、努力奋斗、接近终点、承担过多、疲惫不堪、坚持", reversed: "放下重担、委派任务、精简生活、解脱压力、学会放手、减轻负担", img: "https://i.postimg.cc/RZr82bmq/d6e15b8d05aa8769a873f91cefa5a340.jpg" },
-    { name: "权杖侍者", num: "Page", type: "wands", eng: "Page of Wands", keyword: "热情", upright: "热情洋溢、探索精神、新消息将至、好奇心强、创意潜力、冒险尝试、活力", reversed: "轻率决定、三分钟热度、缺乏方向、消息延迟、创意受阻、热情消退", img: "https://i.postimg.cc/Mpk4grwK/3375196008b411d59a8ef6b218a706d8.jpg" },
-    { name: "权杖骑士", num: "Knight", type: "wands", eng: "Knight of Wands", keyword: "冒险", upright: "冒险精神、充沛能量、勇敢行动、自信进取、旅行出发、追求激情、冲动", reversed: "鲁莽行事、分散注意力、缺乏耐心、冲动后果、半途而废、能量耗尽", img: "https://i.postimg.cc/2SpJgXYk/47f44a5727edbaf82f76c243387bcf41.jpg" },
-    { name: "权杖女王", num: "Queen", type: "wands", eng: "Queen of Wands", keyword: "魅力", upright: "魅力四射、自信满满、热情洋溢、独立自主、领袖气质、吸引他人、阳光", reversed: "自私自利、嫉妒心强、内向退缩、缺乏自信、热情熄灭、控制欲强", img: "https://i.postimg.cc/4xCMjFGX/82d378bbafc5c9a257c91a40e5a0deaf.jpg" },
-    { name: "权杖国王", num: "King", type: "wands", eng: "King of Wands", keyword: "领袖", upright: "领袖风范、愿景远大、创业精神、激励他人、果断决策、成熟稳重、权威", reversed: "专横霸道、冲动行事、高压控制、滥用权力、决策失误、失去威信", img: "https://i.postimg.cc/MKfNPJC8/08f0f33165febd7ee79ac12ec795ad7e.jpg" },
-    { name: "圣杯一", num: "Ace", type: "cups", eng: "Ace of Cups", keyword: "爱涌现", upright: "新恋情萌芽、情感开始流动、灵性连接、直觉增强、丰盛喜悦、爱满溢", reversed: "情感封闭、爱的阻塞、内心空虚、无法付出、情感枯竭、缺乏共鸣", img: "https://i.postimg.cc/nryRbM6k/273ec8e6e58eeb6ee63a63fd4f639b1f.jpg" },
-    { name: "圣杯二", num: "2", type: "cups", eng: "Two of Cups", keyword: "联结", upright: "联结关系、伙伴关系、相互吸引、和谐互动、平等相爱、心灵相通、合作", reversed: "失衡关系、误解误会、分离倾向、单相思、情感不公、关系破裂", img: "https://i.postimg.cc/ZnG7t01P/e74f7e6d4e351965dc2b0ef1b3442d93.jpg" },
-    { name: "圣杯三", num: "3", type: "cups", eng: "Three of Cups", keyword: "庆祝", upright: "庆祝欢聚、友情深厚、社群温暖、喜悦分享、创意合作、姐妹情谊、派对", reversed: "过度放纵、孤立自己、朋友冲突、表面和谐、情感消耗、团体矛盾", img: "https://i.postimg.cc/0jTWRrL0/832c9a5200494a0c807429cc93952286.jpg" },
-    { name: "圣杯四", num: "4", type: "cups", eng: "Four of Cups", keyword: "冥想", upright: "冥想状态、无聊倦怠、重新评估、内省时刻、错过眼前机会、不满现状", reversed: "新机会出现、重新参与生活、走出冷漠、接受馈赠、打开心扉、觉醒", img: "https://i.postimg.cc/6q2jmC1M/15d1185a92f07038c32528152d7f73d0.jpg" },
-    { name: "圣杯五", num: "5", type: "cups", eng: "Five of Cups", keyword: "失落", upright: "失落感强、悲伤情绪、后悔自责、专注负面、遗憾过去、无法释怀、痛苦", reversed: "从失去中恢复、学会接受、继续前进、看到希望、宽恕他人、放下", img: "https://i.postimg.cc/rs0nP5Yg/49dffe658b336e3f72b6c8e08d34eb24.jpg" },
-    { name: "圣杯六", num: "6", type: "cups", eng: "Six of Cups", keyword: "怀旧", upright: "怀旧情绪、过去回忆、天真烂漫、收到礼物、童年记忆、重逢时刻、单纯", reversed: "困在过去、不切实际、成长受阻、无法前进、沉溺回忆、拒绝长大", img: "https://i.postimg.cc/J0D62jd3/1b73e7a42135de2e8bf75ec7d5731355.jpg" },
-    { name: "圣杯七", num: "7", type: "cups", eng: "Seven of Cups", keyword: "幻想", upright: "幻想重重、选择过多、白日做梦、愿望投射、迷失方向、不切实际、诱惑", reversed: "聚焦目标、从幻想回归现实、决断时刻、看清真相、选择明确、落地", img: "https://i.postimg.cc/brDCB1Fk/6b9cba94ba7e150fee51a0deedbdfeca.jpg" },
-    { name: "圣杯八", num: "8", type: "cups", eng: "Eight of Cups", keyword: "离去", upright: "离开现状、追寻更深意义、放下过去、踏上旅程、告别过去、探索精神", reversed: "逃避问题、放弃责任、停滞不前、不敢离开、犹豫不决、无处可去", img: "https://i.postimg.cc/KjkqHtsg/9d037a30311a7c71d8b112066e90a90a.jpg" },
-    { name: "圣杯九", num: "9", type: "cups", eng: "Nine of Cups", keyword: "满足", upright: "满足感强、愿望成真、幸福满满、感恩之心、丰盛富足、自我实现、快乐", reversed: "不满足感、物质主义、过分自满、贪婪欲望、表面光鲜、内心空虚", img: "https://i.postimg.cc/Gt875vS8/2ee0bc4068be0dc8dc916a3d602da2af.jpg" },
-    { name: "圣杯十", num: "10", type: "cups", eng: "Ten of Cups", keyword: "圆满", upright: "情感圆满、家庭幸福、内心平和、真爱永恒、和谐关系、幸福归宿、喜悦", reversed: "家庭矛盾、不和谐音、幸福幻灭、关系紧张、情感裂痕、失去和谐", img: "https://i.postimg.cc/ZnB7M6DR/28cf2538308f40a6a6bc321a45e80ba2.jpg" },
-    { name: "圣杯侍者", num: "Page", type: "cups", eng: "Page of Cups", keyword: "直觉", upright: "创意涌现、直觉信息、情感探索、艺术灵感、梦境启示、温柔敏感、消息", reversed: "情绪化严重、逃避现实、创意受阻、幼稚行为、情感混乱、不成熟", img: "https://i.postimg.cc/9MNgbL14/362ea49a1b85f4e980578e652a2e5097.jpg" },
-    { name: "圣杯骑士", num: "Knight", type: "cups", eng: "Knight of Cups", keyword: "浪漫", upright: "浪漫多情、魅力四射、艺术气质、追求理想、情感冒险、温柔体贴、邀请", reversed: "多愁善感、幻想破灭、无法兑现诺言、情感欺骗、不切实际、逃避", img: "https://i.postimg.cc/85nX4Zwj/a194c456550d36f2c798a6b2ec24a9af.jpg" },
-    { name: "圣杯女王", num: "Queen", type: "cups", eng: "Queen of Cups", keyword: "慈悲", upright: "同理心强、慈悲为怀、直觉敏锐、情感成熟、关怀他人、温柔包容、滋养", reversed: "情绪失控、不安全感强、依赖他人、情感勒索、过度敏感、脆弱", img: "https://i.postimg.cc/Sst1dgVK/80204fb42105c75a3ed665961917b0c4.jpg" },
-    { name: "圣杯国王", num: "King", type: "cups", eng: "King of Cups", keyword: "情感智慧", upright: "情感平衡、智慧圆融、外交手腕、慷慨大方、情感成熟、包容稳定、温和", reversed: "情绪操控、冷漠无情、情绪不稳定、喜怒无常、压抑情感、虚假", img: "https://i.postimg.cc/G2SgKXzd/94e1246d36f6e13dc303bd3144b2896f.jpg" },
-    { name: "宝剑一", num: "Ace", type: "swords", eng: "Ace of Swords", keyword: "真相", upright: "真相大白、思维清晰、突破困境、新思想涌现、正义伸张、理智战胜、洞察", reversed: "混乱思维、谎言欺骗、思维混乱、无法决断、真相被掩、误解重重", img: "https://i.postimg.cc/25GKbkZv/8796ef62d2135917b2585380ef1e403d.jpg" },
-    { name: "宝剑二", num: "2", type: "swords", eng: "Two of Swords", keyword: "僵局", upright: "僵持不下、难以决断、封闭心门、逃避真相、拒绝看见、内心矛盾、平衡", reversed: "信息显现、做出决定、困境解除、看清真相、打开心扉、释放压力", img: "https://i.postimg.cc/yNjbg1ZJ/46a8207ec3f77e0436bdd2d958d85153.jpg" },
-    { name: "宝剑三", num: "3", type: "swords", eng: "Three of Swords", keyword: "心碎", upright: "心碎欲绝、悲伤难抑、失去之痛、分离打击、痛苦折磨、泪水流淌、失望", reversed: "从悲伤恢复、宽恕他人、疗愈开始、接受现实、释放心痛、重新开始", img: "https://i.postimg.cc/bvgBDytZ/3f88e25f2caa455fab226c8e9b71e2b7.jpg" },
-    { name: "宝剑四", num: "4", type: "swords", eng: "Four of Swords", keyword: "休养", upright: "休息恢复、静默冥想、暂时撤退、休养生息、独处充电、等待时机、安宁", reversed: "重返活动、再次激活、不耐烦休息、提前行动、精力恢复、躁动不安", img: "https://i.postimg.cc/3w1c48vN/0b76c577cc2f356ab474fde5c653a4f8.jpg" },
-    { name: "宝剑五", num: "5", type: "swords", eng: "Five of Swords", keyword: "冲突", upright: "冲突升级、失败收场、空洞胜利、不诚实手段、争吵不断、胜之不武、损失", reversed: "和解可能、超越冲突、走向和平、放下争执、接受失败、寻求共识", img: "https://i.postimg.cc/XvLzGjCv/c7e327ad086f503b55be7b22a8ec7805.jpg" },
-    { name: "宝剑六", num: "6", type: "swords", eng: "Six of Swords", keyword: "过渡", upright: "过渡时期、逃离困境、平静旅程、向前迈进、艰难前行、希望在前、疗愈", reversed: "抗拒改变、无处可逃、困难过渡、停滞不前、反复挣扎、无法摆脱", img: "https://i.postimg.cc/fbCrtz9M/c4d36a80ec72fcc67689b64f536e6c5a.jpg" },
-    { name: "宝剑七", num: "7", type: "swords", eng: "Seven of Swords", keyword: "策略", upright: "策略计划、欺骗隐瞒、单独行动、不诚实手段、智取逃避、偷偷摸摸、机智", reversed: "真相揭露、良心发现、归还所得、承认错误、放弃欺骗、面对后果", img: "https://i.postimg.cc/jjcFwx7b/a3f6098c94ec09059bfc931d09bd6b16.jpg" },
-    { name: "宝剑八", num: "8", type: "swords", eng: "Eight of Swords", keyword: "束缚", upright: "受困束缚、限制重重、负面思维、无助感强、自我设限、无法挣脱、恐惧", reversed: "重获自由、新视角出现、接受帮助、打破枷锁、释放自我、看清真相", img: "https://i.postimg.cc/MGqLpMvT/04fcc588cd33657692a92619aea39ed7.jpg" },
-    { name: "宝剑九", num: "9", type: "swords", eng: "Nine of Swords", keyword: "焦虑", upright: "焦虑不安、噩梦连连、担忧过度、内心痛苦、罪恶感强、失眠困扰、绝望", reversed: "从绝望走出、寻求帮助、希望重现、减轻焦虑、放下负担、自我宽恕", img: "https://i.postimg.cc/cJ0zLgr4/e81e8ab062e810198907252f14b0b2f2.jpg" },
-    { name: "宝剑十", num: "10", type: "swords", eng: "Ten of Swords", keyword: "终结", upright: "终结时刻、失败打击、被背叛感、最低谷期、痛苦结束、崩溃边缘、绝望", reversed: "从失败恢复、抗拒接受、新开始萌芽、慢慢起身、教训吸取、重生", img: "https://i.postimg.cc/FKN6Hd7h/227daf3b9af1be2460550dca58bded74.jpg" },
-    { name: "宝剑侍者", num: "Page", type: "swords", eng: "Page of Swords", keyword: "洞察", upright: "好奇心强、洞察力敏锐、机警灵活、新想法涌现、警觉性高、学习迅速、消息", reversed: "散漫无序、粗心大意、言语伤人、八卦传播、缺乏重点、沟通不畅", img: "https://i.postimg.cc/yNsG8gk4/f3bac9ab5a52947e4b66a4ac632d70ef.jpg" },
-    { name: "宝剑骑士", num: "Knight", type: "swords", eng: "Knight of Swords", keyword: "冲劲", upright: "行动力强、冲劲十足、直接果断、野心勃勃、智慧战斗、快速前进、勇气", reversed: "鲁莽行事、仓促决定、过于好斗、言语尖刻、不顾后果、急躁冲动", img: "https://i.postimg.cc/1zsd3n42/522975dc24a7604bd9446badf86a42d1.jpg" },
-    { name: "宝剑女王", num: "Queen", type: "swords", eng: "Queen of Swords", keyword: "独立", upright: "独立自主、清晰思考、直接坦率、聪明睿智、设立界限、理性决策、诚实", reversed: "刻薄无情、过于批判、痛苦过往、冷漠疏离、心胸狭隘、报复心强", img: "https://i.postimg.cc/KYxW8k4V/7e8f572137114fa7dc96882b66dfc560.jpg" },
-    { name: "宝剑国王", num: "King", type: "swords", eng: "King of Swords", keyword: "理性", upright: "理性权威、思维清晰、道德标准高、客观决策、公正判断、智慧领导、经验", reversed: "操控他人、专横霸道、滥用权力、冷酷无情、判断失误、刚愎自用", img: "https://i.postimg.cc/7LwRZGbN/b0f5d9218e2e4ef9a4652df089b97b9a.jpg" },
-    { name: "星币一", num: "Ace", type: "pentacles", eng: "Ace of Pentacles", keyword: "机遇", upright: "新物质机遇、丰盛富足、财富开始、安全感增强、实用开端、踏实起步、礼物", reversed: "错失良机、财务不稳、固执己见、投资失误、缺乏规划、机会溜走", img: "https://i.postimg.cc/9MNgbL1V/94448c6a431ceb9959491624fea0e38a.jpg" },
-    { name: "星币二", num: "2", type: "pentacles", eng: "Two of Pentacles", keyword: "平衡", upright: "多任务处理、适应性强、时间管理、收支平衡、灵活应对、忙中有序、节奏", reversed: "失去平衡、混乱无序、过度承诺、财务紧张、手忙脚乱、无法兼顾", img: "https://i.postimg.cc/G2SgKXK6/757698797cf41a491b3ab99d688854dc.jpg" },
-    { name: "星币三", num: "3", type: "pentacles", eng: "Three of Pentacles", keyword: "协作", upright: "团队合作、技能提升、协作共赢、学习成长、学徒阶段、共同目标、认可", reversed: "缺乏团队精神、品质不达标、孤立工作、沟通不畅、技术不足、合作失败", img: "https://i.postimg.cc/Kzspf0fp/a452903cc09ba4daa5cab2093c51a5c3.jpg" },
-    { name: "星币四", num: "4", type: "pentacles", eng: "Four of Pentacles", keyword: "守护", upright: "安全感需求、节俭储蓄、守护财富、控制欲强、固守现状、保守稳重、积累", reversed: "过度节俭、贪婪成性、财务损失、抓得太紧、不愿分享、害怕失去", img: "https://i.postimg.cc/k45hW0NP/26b157d62962905f2dc877344c61e1b9.jpg" },
-    { name: "星币五", num: "5", type: "pentacles", eng: "Five of Pentacles", keyword: "艰难", upright: "艰难时期、物质损失、孤立无援、健康问题、贫困感强、被排斥外、担忧", reversed: "从艰难恢复、寻求帮助、好转迹象、重获支持、走出低谷、改善", img: "https://i.postimg.cc/TwPHnzVz/d4f448dd9e6eac42bd34952713f8b35a.jpg" },
-    { name: "星币六", num: "6", type: "pentacles", eng: "Six of Pentacles", keyword: "给予", upright: "慷慨给予、接受馈赠、平衡施受、慈善行为、财富流动、帮助他人、分享", reversed: "债务缠身、吝啬小气、权力不平衡、索取过度、依赖他人、不公", img: "https://i.postimg.cc/ZRqD6G82/68b1beb7020af71fa4e727c28dc610d6.jpg" },
-    { name: "星币七", num: "7", type: "pentacles", eng: "Seven of Pentacles", keyword: "耕耘", upright: "长期投资、耐心等待、成果评估、持续努力、耕耘收获、审视进度、坚持", reversed: "缺乏远见、焦虑不安、无效努力、回报不足、灰心丧气、放弃坚持", img: "https://i.postimg.cc/cHJ5fpRD/4e78f21fb36d384b237ce384885a5fb0.jpg" },
-    { name: "星币八", num: "8", type: "pentacles", eng: "Eight of Pentacles", keyword: "精进", upright: "工匠精神、技能提升、投入工作、专注细节、精益求精、学习钻研、勤奋", reversed: "完美主义、缺乏专注、质量下降、工作倦怠、敷衍了事、技能不足", img: "https://i.postimg.cc/JnhdjfNp/dde01f64fc66e6c7446edc3750f81cb0.jpg" },
-    { name: "星币九", num: "9", type: "pentacles", eng: "Nine of Pentacles", keyword: "优雅", upright: "丰盛富足、优雅从容、自给自足、物质享受、独立自信、花园丰收、宁静", reversed: "过度劳累、物质主义、虚假繁荣、孤独空虚、依赖他人、表面光鲜", img: "https://i.postimg.cc/4d3FpD65/68db2a7d50d230a020feb7f6f404efa3.jpg" },
-    { name: "星币十", num: "10", type: "pentacles", eng: "Ten of Pentacles", keyword: "圆满", upright: "家族传承、长期稳定、财富圆满、遗产继承、世代繁荣、根基深厚、归属", reversed: "家族冲突、财务不稳、传统破裂、遗产纠纷、失去根基、离散", img: "https://i.postimg.cc/tTgmFK3d/40492228d3d7b1658ef883153e8d6e3b.jpg" },
-    { name: "星币侍者", num: "Page", type: "pentacles", eng: "Page of Pentacles", keyword: "学习", upright: "学习热情、实际技能、计划制定、谨慎踏实、新工作开始、专注努力、潜力", reversed: "缺乏进展、不切实际、懒惰拖延、学习受阻、目标不明、浪费时间", img: "https://i.postimg.cc/76LQSF3S/372d86040b237875ac164802856a4432.jpg" },
-    { name: "星币骑士", num: "Knight", type: "pentacles", eng: "Knight of Pentacles", keyword: "务实", upright: "勤勉可靠、务实稳重、责任心强、按部就班、耐心坚持、工作努力、守护", reversed: "停滞不前、无聊乏味、过于保守、缺乏冒险、效率低下、固执不变", img: "https://i.postimg.cc/G2pSvWFD/f9dedf51440bafc9ddb64b8ecf45362a.jpg" },
-    { name: "星币女王", num: "Queen", type: "pentacles", eng: "Queen of Pentacles", keyword: "滋养", upright: "务实养育、富足慷慨、关爱家庭、接地气的生活、物质与情感平衡、舒适", reversed: "工作与生活失衡、嫉妒他人、过度物质、忽视情感、操劳过度、焦虑", img: "https://i.postimg.cc/xCdFLwvN/9aa38a0ab78af98aeb73d93a00b74573.jpg" },
-    { name: "星币国王", num: "King", type: "pentacles", eng: "King of Pentacles", keyword: "繁荣", upright: "物质成功、财务安全、商业头脑、可靠稳重、富足丰盛、投资有道、成就", reversed: "固执己见、物质主义、冒险财务、贪婪腐败、失去判断、投资失败", img: "https://i.postimg.cc/MG5FM6Q0/c8093dafa7eb0921bb16f32c77df51f6.jpg" }
-];const TAROT_TYPE_NAMES = { major: '大阿卡纳', wands: '权杖', cups: '圣杯', swords: '宝剑', pentacles: '星币' };
+    { name: "愚人", num: "0", type: "major", eng: "The Fool", keyword: "流浪", upright: "全新的開始、冒险精神、天真無邪、活在當下、無限可能、信任直觉、大胆嘗試、不受约束", reversed: "愚蠢的决定、鲁莽行事、逃避责任、犹豫不决、缺乏方向感、錯失良机、不切實际", img: "https://i.postimg.cc/hGv9scYL/96e54bea7c980b53d1f2904d6de1139b.jpg" },
+    { name: "魔术师", num: "I", type: "major", eng: "The Magician", keyword: "創造", upright: "創造力爆發、技能娴熟、意志力強大、化腐朽為神奇、行動力強、专注目標、资源整合、自信滿滿", reversed: "欺骗手段、操纵他人、能力未充分發挥、意圖不纯、缺乏自信、拖延行動、滥用天赋", img: "https://i.postimg.cc/156PgF5Q/bb1a94f3f1b8beaae766b320d766ff7b.jpg" },
+    { name: "女祭司", num: "II", type: "major", eng: "The High Priestess", keyword: "智慧", upright: "直觉敏锐、潜意识觉醒、神秘力量、內在智慧、静待時机、倾听內心、保持沉默、精神觉醒", reversed: "秘密暴露、压抑直觉、信息隐藏、非理性判断、抗拒內在声音、表面化、情感封閉", img: "https://i.postimg.cc/Vs2mLg1z/522ea5704ba75a6b17a2bd1ad94c7843.jpg" },
+    { name: "女帝", num: "III", type: "major", eng: "The Empress", keyword: "丰收", upright: "丰饶富足、母性光輝、自然力量、感官享受、創造力旺盛、孕育新生、艺术灵感、愛与關怀", reversed: "過度依賴、創意阻塞、過分保护、忽视自我需求、創造力枯竭、情感空虚、放纵", img: "https://i.postimg.cc/FFwNspmX/94c11c30f386c5f3b307fb73e931e0ff.jpg" },
+    { name: "皇帝", num: "IV", type: "major", eng: "The Emperor", keyword: "支配", upright: "权威力量、結构秩序、控制能力、稳定可靠、父亲形象、领导才能、理性决策、建立规則", reversed: "专横跋扈、刚愎自用、滥用权力、缺乏弹性、控制欲過強、优柔寡断、失去威信", img: "https://i.postimg.cc/c1P04hWj/acc86a61cbac497830cc9b5e3f5eedbf.jpg" },
+    { name: "教皇", num: "V", type: "major", eng: "The Hierophant", keyword: "援助", upright: "傳統价值、信仰力量、教导他人、精神指引、遵循制度、寻求导师、群體归属、仪式感", reversed: "叛逆傳統、個人信仰觉醒、突破规范、独立思想、质疑权威、脱离束缚、寻找新路", img: "https://i.postimg.cc/L4G26DSb/45bd1da5e8e05458ac85deba2dcf1b4c.jpg" },
+    { name: "戀人", num: "VI", type: "major", eng: "The Lovers", keyword: "結合", upright: "真愛降临、和谐關系、价值观選擇、灵魂伴侣、情感连接、吸引力強烈、重要抉擇、平衡", reversed: "關系失衡、誤判對方、价值观冲突、分离危机、犹豫不决、情感考验、選擇困难", img: "https://i.postimg.cc/tR8pCkbv/c8e193de2db78acd8d6b0f4b94ceb9eb.jpg" },
+    { name: "战车", num: "VII", type: "major", eng: "The Chariot", keyword: "胜利", upright: "意志力坚定、胜利在望、决心強大、自我掌控、勇往直前、克服障碍、明確目標、自信", reversed: "失去控制、方向迷失、挫敗感強、固執己见、內在冲突、停滞不前、缺乏自律", img: "https://i.postimg.cc/XNt47LW2/9952b0b90e242125af82412d43a3ddfc.jpg" },
+    { name: "力量", num: "VIII", type: "major", eng: "Strength", keyword: "意志", upright: "勇氣可嘉、耐心等待、內在力量、温柔坚定、同理心強、情绪管理、化解冲突、自信", reversed: "自我怀疑、软弱無力、压抑內在力量、失去信心、恐惧支配、情绪失控、退缩", img: "https://i.postimg.cc/SQHkNd4G/bbf5a7098702778a0d3f96a7f8ff356e.jpg" },
+    { name: "隐士", num: "IX", type: "major", eng: "The Hermit", keyword: "探索", upright: "內省深思、孤独旅程、寻求真理、內在指引、智慧积累、自我探索、独處需要、导师", reversed: "孤立無援、拒绝帮助、過度孤独、逃避现實、与社會脱节、封閉自我、不愿成长", img: "https://i.postimg.cc/2j1CDJst/28e4666f91395d530d5e2e754edf723d.jpg" },
+    { name: "命运之轮", num: "X", type: "major", eng: "Wheel of Fortune", keyword: "轮回", upright: "命运转折、循环往复、好运降临、因果报應、机遇來临、顺势而為、变化將至、意外", reversed: "逆境來袭、抗拒改变、惡性循环、运氣不佳、錯失良机、無法掌控、命运捉弄", img: "https://i.postimg.cc/59XfVGhk/794c115c0d699838ca5be1775e93ad20.jpg" },
+    { name: "正义", num: "XI", type: "major", eng: "Justice", keyword: "均衡", upright: "公正裁决、真相大白、因果报應、法律事务、诚實守信、平衡判断、责任承担、公平", reversed: "不公正待遇、逃避责任、不诚實行為、法律纠纷、失衡狀態、偏见歧视、后果", img: "https://i.postimg.cc/v84GsjJX/1be9b7793332da671dd8843bc13134a4.jpg" },
+    { name: "倒吊人", num: "XII", type: "major", eng: "The Hanged Man", keyword: "奉献", upright: "牺牲精神、新视角看問題、等待時机、放下執念、顿悟時刻、換位思考、暫停", reversed: "拖延症、無谓牺牲、停滞不前、抗拒改变、無法放手、固執己见、錯失顿悟", img: "https://i.postimg.cc/XNrnbhRg/55b46df567a1b9a4c4e6d3e8c90f8114.jpg" },
+    { name: "死神", num: "XIII", type: "major", eng: "Death", keyword: "結束", upright: "結束与開始、转变來临、重生机會、放手過去、蜕变成长、不可抗拒的变化、新生", reversed: "抗拒改变、無法放手、腐朽停滞、恐惧新生、固執不变、拒绝結束、拖延", img: "https://i.postimg.cc/G34bCNWk/f9f117b116ed89070375ff8b2b8f2906.jpg" },
+    { name: "节制", num: "XIV", type: "major", eng: "Temperance", keyword: "净化", upright: "平衡之道、适度原則、耐心等待、调和矛盾、中庸智慧、情绪管理、调和", reversed: "失衡狀態、過度放纵、缺乏耐心、极端行為、矛盾激化、無法调和、冲動", img: "https://i.postimg.cc/HWrTgKqX/f6bba5a04896b1eafd85e4b414e5e7fe.jpg" },
+    { name: "惡魔", num: "XV", type: "major", eng: "The Devil", keyword: "诱惑", upright: "束缚關系、物质主义、欲望诱惑、沉迷享樂、阴暗面顯现、執著成瘾、被困", reversed: "解脱束缚、重获自由、自我觉醒、放下執念、摆脱控制、認清真相、解放", img: "https://i.postimg.cc/ZYWJSgG9/0193aa497922eb37bdef24da7e82fc5c.jpg" },
+    { name: "高塔", num: "XVI", type: "major", eng: "The Tower", keyword: "毁灭", upright: "突变降临、混乱局面、啟示觉醒、破壞重建、真相大白、意外打击、崩塌", reversed: "延迟变化、避免灾难、內在崩溃、抗拒真相、恐惧改变、压抑爆發、缓慢", img: "https://i.postimg.cc/RCWvB8kW/b3aa6bb2075c9333cd2fe88ffe6b8845.jpg" },
+    { name: "星星", num: "XVII", type: "major", eng: "The Star", keyword: "希望", upright: "希望之光、灵感涌现、平静安宁、治愈能量、信念坚定、心灵指引、樂观", reversed: "绝望情绪、失去信仰、悲观消极、灵感枯竭、信心動摇、迷茫無助、失望", img: "https://i.postimg.cc/fWVMNFGy/efc1373d89e1fb57fd39ba46809a5d6e.jpg" },
+    { name: "月亮", num: "XVIII", type: "major", eng: "The Moon", keyword: "不安", upright: "幻觉迷惑、恐惧心理、焦虑情绪、潜意识浮现、不確定性、夢境啟示、直觉", reversed: "恐惧消散、真相浮现、走出迷惘、看清现實、克服焦虑、方向明確、稳定", img: "https://i.postimg.cc/PfCdjcg5/f91356263746aaf0574a4074b5c75a71.jpg" },
+    { name: "太阳", num: "XIX", type: "major", eng: "The Sun", keyword: "生命", upright: "快樂洋溢、成功在望、活力充沛、清晰明朗、正能量滿滿、积极向上、成就", reversed: "悲观情绪、自我怀疑、短暫挫折、快樂受阻、缺乏自信、阴霾笼罩、暫時", img: "https://i.postimg.cc/NF3JqL3t/cc7920c1085e317299e6022f7c11418f.jpg" },
+    { name: "审判", num: "XX", type: "major", eng: "Judgement", keyword: "复活", upright: "复活重生、觉醒時刻、号召來临、重要决定、自我评价、因果报應、召唤", reversed: "自我怀疑、拒绝接受审判、過去纠缠、逃避责任、后悔自责、無法觉醒", img: "https://i.postimg.cc/ZnG7t01X/2af3b253975f72db648372f5f67b19c8.jpg" },
+    { name: "世界", num: "XXI", type: "major", eng: "The World", keyword: "达成", upright: "完成圓滿、整合統一、成就达成、世界在脚下、旅途终点、成功實现、圓滿", reversed: "未完成事项、拖延症、缺乏完結感、停滞不前、未能整合、遗憾残留", img: "https://i.postimg.cc/tJKSQ7LD/7f69519939b241e131dbd58d7bb8b648.jpg" },
+    { name: "权杖一", num: "Ace", type: "wands", eng: "Ace of Wands", keyword: "灵感", upright: "新灵感迸發、創意火花、激情開始、行動欲望、創业精神、能量涌现、新项目", reversed: "創意受阻、缺乏動力、计划搁浅、拖延行動、热情消退、不敢開始", img: "https://i.postimg.cc/8zh3GBk9/ed2ce5320ab2882ead4f42a9492923ae.jpg" },
+    { name: "权杖二", num: "2", type: "wands", eng: "Two of Wands", keyword: "规划", upright: "规划未來、展望远方、個人力量、决策時刻、探索可能、离開舒适区、勇敢", reversed: "恐惧未知、缺乏计划、自我设限、犹豫不决、停滞不前、害怕改变", img: "https://i.postimg.cc/pLD7vYVq/181ffcef5e2caec52135f3fd3bb60e60.jpg" },
+    { name: "权杖三", num: "3", type: "wands", eng: "Three of Wands", keyword: "扩展", upright: "扩展视野、远见卓识、探索精神、等待成果、贸易合作、海外机會、领导", reversed: "障碍出现、延迟到來、预期未达、合作受阻、远见不足、耐心缺失", img: "https://i.postimg.cc/XYwhWcNk/170261009cbe95510da1b5ab7c3ecdcc.jpg" },
+    { name: "权杖四", num: "4", type: "wands", eng: "Four of Wands", keyword: "庆典", upright: "庆祝時刻、稳定基础、家庭幸福、裡程碑达成、和谐团聚、安居樂业、丰收", reversed: "不稳定狀態、家庭矛盾、延迟庆祝、基础動摇、和谐被打破、暫缓", img: "https://i.postimg.cc/VkjTwBsq/a4480049b7630cec92c1245db9b65035.jpg" },
+    { name: "权杖五", num: "5", type: "wands", eng: "Five of Wands", keyword: "竞争", upright: "竞争激烈、冲突不断、挑战重重、意见分歧、斗争狀態、能量争夺、混乱", reversed: "內部冲突、避免對抗、达成协议、和解可能、放下争執、寻求共识", img: "https://i.postimg.cc/zGnMNSDn/71341bdf2261a50098c9cf5b4763e238.jpg" },
+    { name: "权杖六", num: "6", type: "wands", eng: "Six of Wands", keyword: "凯旋", upright: "胜利凯旋、获得認可、成功喜悦、公众赞誉、自信滿滿、领导地位、好消息", reversed: "私下的成功、不稳定的成功、傲慢自大、失去支持、期待落空、延迟", img: "https://i.postimg.cc/0yp3vd5m/02c1bb07bb55c9c7ad18daea4ea4732a.jpg" },
+    { name: "权杖七", num: "7", type: "wands", eng: "Seven of Wands", keyword: "坚守", upright: "防御姿態、坚守立场、面對挑战、坚持信念、不畏艰难、迎难而上、勇氣", reversed: "放弃抵抗、被压倒、自我怀疑、無力應對、屈服压力、退缩逃避", img: "https://i.postimg.cc/Mpy4wbZB/b2437558d88e7ad755ab686ca5c16f44.jpg" },
+    { name: "权杖八", num: "8", type: "wands", eng: "Eight of Wands", keyword: "速度", upright: "迅速行動、进展加速、旅行將至、消息傳來、能量释放、快速發展、冲刺", reversed: "延誤延迟、等待過程、障碍出现、计划受阻、缓慢进展、消息迟到", img: "https://i.postimg.cc/sgp8z9fv/8dedf2bca5a629d0778f1260d812868f.jpg" },
+    { name: "权杖九", num: "9", type: "wands", eng: "Nine of Wands", keyword: "坚韧", upright: "坚韧不拔、弹性恢復、最后挑战、边界意识、谨慎戒备、準备迎战、耐力", reversed: "偏執多疑、顽固不化、不愿妥协、防卫過度、精疲力竭、被迫放弃", img: "https://i.postimg.cc/13pTScRt/79248609ebe669bfdbbf0bb8a6f3baf4.jpg" },
+    { name: "权杖十", num: "10", type: "wands", eng: "Ten of Wands", keyword: "重担", upright: "责任過重、负担压力、努力奋斗、接近终点、承担過多、疲惫不堪、坚持", reversed: "放下重担、委派任务、精简生活、解脱压力、学會放手、减轻负担", img: "https://i.postimg.cc/RZr82bmq/d6e15b8d05aa8769a873f91cefa5a340.jpg" },
+    { name: "权杖侍者", num: "Page", type: "wands", eng: "Page of Wands", keyword: "热情", upright: "热情洋溢、探索精神、新消息將至、好奇心強、創意潜力、冒险嘗試、活力", reversed: "轻率决定、三分鐘热度、缺乏方向、消息延迟、創意受阻、热情消退", img: "https://i.postimg.cc/Mpk4grwK/3375196008b411d59a8ef6b218a706d8.jpg" },
+    { name: "权杖骑士", num: "Knight", type: "wands", eng: "Knight of Wands", keyword: "冒险", upright: "冒险精神、充沛能量、勇敢行動、自信进取、旅行出發、追求激情、冲動", reversed: "鲁莽行事、分散注意力、缺乏耐心、冲動后果、半途而废、能量耗尽", img: "https://i.postimg.cc/2SpJgXYk/47f44a5727edbaf82f76c243387bcf41.jpg" },
+    { name: "权杖女王", num: "Queen", type: "wands", eng: "Queen of Wands", keyword: "魅力", upright: "魅力四射、自信滿滿、热情洋溢、独立自主、领袖氣质、吸引他人、阳光", reversed: "自私自利、嫉妒心強、內向退缩、缺乏自信、热情熄灭、控制欲強", img: "https://i.postimg.cc/4xCMjFGX/82d378bbafc5c9a257c91a40e5a0deaf.jpg" },
+    { name: "权杖国王", num: "King", type: "wands", eng: "King of Wands", keyword: "领袖", upright: "领袖风范、愿景远大、創业精神、激励他人、果断决策、成熟稳重、权威", reversed: "专横霸道、冲動行事、高压控制、滥用权力、决策失誤、失去威信", img: "https://i.postimg.cc/MKfNPJC8/08f0f33165febd7ee79ac12ec795ad7e.jpg" },
+    { name: "圣杯一", num: "Ace", type: "cups", eng: "Ace of Cups", keyword: "愛涌现", upright: "新戀情萌芽、情感開始流動、灵性连接、直觉增強、丰盛喜悦、愛滿溢", reversed: "情感封閉、愛的阻塞、內心空虚、無法付出、情感枯竭、缺乏共鸣", img: "https://i.postimg.cc/nryRbM6k/273ec8e6e58eeb6ee63a63fd4f639b1f.jpg" },
+    { name: "圣杯二", num: "2", type: "cups", eng: "Two of Cups", keyword: "联結", upright: "联結關系、伙伴關系、相互吸引、和谐互動、平等相愛、心灵相通、合作", reversed: "失衡關系、誤解誤會、分离倾向、單相思、情感不公、關系破裂", img: "https://i.postimg.cc/ZnG7t01P/e74f7e6d4e351965dc2b0ef1b3442d93.jpg" },
+    { name: "圣杯三", num: "3", type: "cups", eng: "Three of Cups", keyword: "庆祝", upright: "庆祝歡聚、友情深厚、社群温暖、喜悦分享、創意合作、姐妹情谊、派對", reversed: "過度放纵、孤立自己、朋友冲突、表面和谐、情感消耗、团體矛盾", img: "https://i.postimg.cc/0jTWRrL0/832c9a5200494a0c807429cc93952286.jpg" },
+    { name: "圣杯四", num: "4", type: "cups", eng: "Four of Cups", keyword: "冥想", upright: "冥想狀態、無聊倦怠、重新评估、內省時刻、錯過眼前机會、不滿现狀", reversed: "新机會出现、重新参与生活、走出冷漠、接受馈赠、打開心扉、觉醒", img: "https://i.postimg.cc/6q2jmC1M/15d1185a92f07038c32528152d7f73d0.jpg" },
+    { name: "圣杯五", num: "5", type: "cups", eng: "Five of Cups", keyword: "失落", upright: "失落感強、悲伤情绪、后悔自责、专注负面、遗憾過去、無法释怀、痛苦", reversed: "从失去中恢復、学會接受、繼續前进、看到希望、宽恕他人、放下", img: "https://i.postimg.cc/rs0nP5Yg/49dffe658b336e3f72b6c8e08d34eb24.jpg" },
+    { name: "圣杯六", num: "6", type: "cups", eng: "Six of Cups", keyword: "怀旧", upright: "怀旧情绪、過去回憶、天真烂漫、收到礼物、童年记憶、重逢時刻、單纯", reversed: "困在過去、不切實际、成长受阻、無法前进、沉溺回憶、拒绝长大", img: "https://i.postimg.cc/J0D62jd3/1b73e7a42135de2e8bf75ec7d5731355.jpg" },
+    { name: "圣杯七", num: "7", type: "cups", eng: "Seven of Cups", keyword: "幻想", upright: "幻想重重、選擇過多、白日做夢、愿望投射、迷失方向、不切實际、诱惑", reversed: "聚焦目標、从幻想回归现實、决断時刻、看清真相、選擇明確、落地", img: "https://i.postimg.cc/brDCB1Fk/6b9cba94ba7e150fee51a0deedbdfeca.jpg" },
+    { name: "圣杯八", num: "8", type: "cups", eng: "Eight of Cups", keyword: "离去", upright: "离開现狀、追寻更深意义、放下過去、踏上旅程、告别過去、探索精神", reversed: "逃避問題、放弃责任、停滞不前、不敢离開、犹豫不决、無處可去", img: "https://i.postimg.cc/KjkqHtsg/9d037a30311a7c71d8b112066e90a90a.jpg" },
+    { name: "圣杯九", num: "9", type: "cups", eng: "Nine of Cups", keyword: "滿足", upright: "滿足感強、愿望成真、幸福滿滿、感恩之心、丰盛富足、自我實现、快樂", reversed: "不滿足感、物质主义、過分自滿、貪婪欲望、表面光鲜、內心空虚", img: "https://i.postimg.cc/Gt875vS8/2ee0bc4068be0dc8dc916a3d602da2af.jpg" },
+    { name: "圣杯十", num: "10", type: "cups", eng: "Ten of Cups", keyword: "圓滿", upright: "情感圓滿、家庭幸福、內心平和、真愛永恒、和谐關系、幸福归宿、喜悦", reversed: "家庭矛盾、不和谐音、幸福幻灭、關系紧张、情感裂痕、失去和谐", img: "https://i.postimg.cc/ZnB7M6DR/28cf2538308f40a6a6bc321a45e80ba2.jpg" },
+    { name: "圣杯侍者", num: "Page", type: "cups", eng: "Page of Cups", keyword: "直觉", upright: "創意涌现、直觉信息、情感探索、艺术灵感、夢境啟示、温柔敏感、消息", reversed: "情绪化严重、逃避现實、創意受阻、幼稚行為、情感混乱、不成熟", img: "https://i.postimg.cc/9MNgbL14/362ea49a1b85f4e980578e652a2e5097.jpg" },
+    { name: "圣杯骑士", num: "Knight", type: "cups", eng: "Knight of Cups", keyword: "浪漫", upright: "浪漫多情、魅力四射、艺术氣质、追求理想、情感冒险、温柔體貼、邀请", reversed: "多愁善感、幻想破灭、無法兑现诺言、情感欺骗、不切實际、逃避", img: "https://i.postimg.cc/85nX4Zwj/a194c456550d36f2c798a6b2ec24a9af.jpg" },
+    { name: "圣杯女王", num: "Queen", type: "cups", eng: "Queen of Cups", keyword: "慈悲", upright: "同理心強、慈悲為怀、直觉敏锐、情感成熟、關怀他人、温柔包容、滋养", reversed: "情绪失控、不安全感強、依賴他人、情感勒索、過度敏感、脆弱", img: "https://i.postimg.cc/Sst1dgVK/80204fb42105c75a3ed665961917b0c4.jpg" },
+    { name: "圣杯国王", num: "King", type: "cups", eng: "King of Cups", keyword: "情感智慧", upright: "情感平衡、智慧圓融、外交手腕、慷慨大方、情感成熟、包容稳定、温和", reversed: "情绪操控、冷漠無情、情绪不稳定、喜怒無常、压抑情感、虚假", img: "https://i.postimg.cc/G2SgKXzd/94e1246d36f6e13dc303bd3144b2896f.jpg" },
+    { name: "宝剑一", num: "Ace", type: "swords", eng: "Ace of Swords", keyword: "真相", upright: "真相大白、思维清晰、突破困境、新思想涌现、正义伸张、理智战胜、洞察", reversed: "混乱思维、谎言欺骗、思维混乱、無法决断、真相被掩、誤解重重", img: "https://i.postimg.cc/25GKbkZv/8796ef62d2135917b2585380ef1e403d.jpg" },
+    { name: "宝剑二", num: "2", type: "swords", eng: "Two of Swords", keyword: "僵局", upright: "僵持不下、难以决断、封閉心门、逃避真相、拒绝看见、內心矛盾、平衡", reversed: "信息顯现、做出决定、困境解除、看清真相、打開心扉、释放压力", img: "https://i.postimg.cc/yNjbg1ZJ/46a8207ec3f77e0436bdd2d958d85153.jpg" },
+    { name: "宝剑三", num: "3", type: "swords", eng: "Three of Swords", keyword: "心碎", upright: "心碎欲绝、悲伤难抑、失去之痛、分离打击、痛苦折磨、泪水流淌、失望", reversed: "从悲伤恢復、宽恕他人、疗愈開始、接受现實、释放心痛、重新開始", img: "https://i.postimg.cc/bvgBDytZ/3f88e25f2caa455fab226c8e9b71e2b7.jpg" },
+    { name: "宝剑四", num: "4", type: "swords", eng: "Four of Swords", keyword: "休养", upright: "休息恢復、静默冥想、暫時撤退、休养生息、独處充电、等待時机、安宁", reversed: "重返活動、再次激活、不耐烦休息、提前行動、精力恢復、躁動不安", img: "https://i.postimg.cc/3w1c48vN/0b76c577cc2f356ab474fde5c653a4f8.jpg" },
+    { name: "宝剑五", num: "5", type: "swords", eng: "Five of Swords", keyword: "冲突", upright: "冲突升级、失敗收场、空洞胜利、不诚實手段、争吵不断、胜之不武、损失", reversed: "和解可能、超越冲突、走向和平、放下争執、接受失敗、寻求共识", img: "https://i.postimg.cc/XvLzGjCv/c7e327ad086f503b55be7b22a8ec7805.jpg" },
+    { name: "宝剑六", num: "6", type: "swords", eng: "Six of Swords", keyword: "過渡", upright: "過渡時期、逃离困境、平静旅程、向前迈进、艰难前行、希望在前、疗愈", reversed: "抗拒改变、無處可逃、困难過渡、停滞不前、反复挣扎、無法摆脱", img: "https://i.postimg.cc/fbCrtz9M/c4d36a80ec72fcc67689b64f536e6c5a.jpg" },
+    { name: "宝剑七", num: "7", type: "swords", eng: "Seven of Swords", keyword: "策略", upright: "策略计划、欺骗隐瞒、單独行動、不诚實手段、智取逃避、偷偷摸摸、机智", reversed: "真相揭露、良心發现、归还所得、承認錯誤、放弃欺骗、面對后果", img: "https://i.postimg.cc/jjcFwx7b/a3f6098c94ec09059bfc931d09bd6b16.jpg" },
+    { name: "宝剑八", num: "8", type: "swords", eng: "Eight of Swords", keyword: "束缚", upright: "受困束缚、限制重重、负面思维、無助感強、自我设限、無法挣脱、恐惧", reversed: "重获自由、新视角出现、接受帮助、打破枷锁、释放自我、看清真相", img: "https://i.postimg.cc/MGqLpMvT/04fcc588cd33657692a92619aea39ed7.jpg" },
+    { name: "宝剑九", num: "9", type: "swords", eng: "Nine of Swords", keyword: "焦虑", upright: "焦虑不安、噩夢连连、担忧過度、內心痛苦、罪惡感強、失眠困扰、绝望", reversed: "从绝望走出、寻求帮助、希望重现、减轻焦虑、放下负担、自我宽恕", img: "https://i.postimg.cc/cJ0zLgr4/e81e8ab062e810198907252f14b0b2f2.jpg" },
+    { name: "宝剑十", num: "10", type: "swords", eng: "Ten of Swords", keyword: "终結", upright: "终結時刻、失敗打击、被背叛感、最低谷期、痛苦結束、崩溃边缘、绝望", reversed: "从失敗恢復、抗拒接受、新開始萌芽、慢慢起身、教训吸取、重生", img: "https://i.postimg.cc/FKN6Hd7h/227daf3b9af1be2460550dca58bded74.jpg" },
+    { name: "宝剑侍者", num: "Page", type: "swords", eng: "Page of Swords", keyword: "洞察", upright: "好奇心強、洞察力敏锐、机警灵活、新想法涌现、警觉性高、学习迅速、消息", reversed: "散漫無序、粗心大意、言语伤人、八卦傳播、缺乏重点、沟通不畅", img: "https://i.postimg.cc/yNsG8gk4/f3bac9ab5a52947e4b66a4ac632d70ef.jpg" },
+    { name: "宝剑骑士", num: "Knight", type: "swords", eng: "Knight of Swords", keyword: "冲劲", upright: "行動力強、冲劲十足、直接果断、野心勃勃、智慧战斗、快速前进、勇氣", reversed: "鲁莽行事、仓促决定、過于好斗、言语尖刻、不顾后果、急躁冲動", img: "https://i.postimg.cc/1zsd3n42/522975dc24a7604bd9446badf86a42d1.jpg" },
+    { name: "宝剑女王", num: "Queen", type: "swords", eng: "Queen of Swords", keyword: "独立", upright: "独立自主、清晰思考、直接坦率、聪明睿智、设立界限、理性决策、诚實", reversed: "刻薄無情、過于批判、痛苦過往、冷漠疏离、心胸狭隘、报复心強", img: "https://i.postimg.cc/KYxW8k4V/7e8f572137114fa7dc96882b66dfc560.jpg" },
+    { name: "宝剑国王", num: "King", type: "swords", eng: "King of Swords", keyword: "理性", upright: "理性权威、思维清晰、道德標準高、客观决策、公正判断、智慧领导、经验", reversed: "操控他人、专横霸道、滥用权力、冷酷無情、判断失誤、刚愎自用", img: "https://i.postimg.cc/7LwRZGbN/b0f5d9218e2e4ef9a4652df089b97b9a.jpg" },
+    { name: "星幣一", num: "Ace", type: "pentacles", eng: "Ace of Pentacles", keyword: "机遇", upright: "新物质机遇、丰盛富足、财富開始、安全感增強、實用開端、踏實起步、礼物", reversed: "錯失良机、财务不稳、固執己见、投资失誤、缺乏规划、机會溜走", img: "https://i.postimg.cc/9MNgbL1V/94448c6a431ceb9959491624fea0e38a.jpg" },
+    { name: "星幣二", num: "2", type: "pentacles", eng: "Two of Pentacles", keyword: "平衡", upright: "多任务處理、适應性強、時間管理、收支平衡、灵活應對、忙中有序、节奏", reversed: "失去平衡、混乱無序、過度承诺、财务紧张、手忙脚乱、無法兼顾", img: "https://i.postimg.cc/G2SgKXK6/757698797cf41a491b3ab99d688854dc.jpg" },
+    { name: "星幣三", num: "3", type: "pentacles", eng: "Three of Pentacles", keyword: "协作", upright: "团队合作、技能提升、协作共赢、学习成长、学徒阶段、共同目標、認可", reversed: "缺乏团队精神、品质不达標、孤立工作、沟通不畅、技术不足、合作失敗", img: "https://i.postimg.cc/Kzspf0fp/a452903cc09ba4daa5cab2093c51a5c3.jpg" },
+    { name: "星幣四", num: "4", type: "pentacles", eng: "Four of Pentacles", keyword: "守护", upright: "安全感需求、节俭储蓄、守护财富、控制欲強、固守现狀、保守稳重、积累", reversed: "過度节俭、貪婪成性、财务损失、抓得太紧、不愿分享、害怕失去", img: "https://i.postimg.cc/k45hW0NP/26b157d62962905f2dc877344c61e1b9.jpg" },
+    { name: "星幣五", num: "5", type: "pentacles", eng: "Five of Pentacles", keyword: "艰难", upright: "艰难時期、物质损失、孤立無援、健康問題、贫困感強、被排斥外、担忧", reversed: "从艰难恢復、寻求帮助、好转迹象、重获支持、走出低谷、改善", img: "https://i.postimg.cc/TwPHnzVz/d4f448dd9e6eac42bd34952713f8b35a.jpg" },
+    { name: "星幣六", num: "6", type: "pentacles", eng: "Six of Pentacles", keyword: "給予", upright: "慷慨給予、接受馈赠、平衡施受、慈善行為、财富流動、帮助他人、分享", reversed: "债务缠身、吝啬小氣、权力不平衡、索取過度、依賴他人、不公", img: "https://i.postimg.cc/ZRqD6G82/68b1beb7020af71fa4e727c28dc610d6.jpg" },
+    { name: "星幣七", num: "7", type: "pentacles", eng: "Seven of Pentacles", keyword: "耕耘", upright: "长期投资、耐心等待、成果评估、持續努力、耕耘收获、审视进度、坚持", reversed: "缺乏远见、焦虑不安、無效努力、回报不足、灰心丧氣、放弃坚持", img: "https://i.postimg.cc/cHJ5fpRD/4e78f21fb36d384b237ce384885a5fb0.jpg" },
+    { name: "星幣八", num: "8", type: "pentacles", eng: "Eight of Pentacles", keyword: "精进", upright: "工匠精神、技能提升、投入工作、专注细节、精益求精、学习钻研、勤奋", reversed: "完美主义、缺乏专注、质量下降、工作倦怠、敷衍了事、技能不足", img: "https://i.postimg.cc/JnhdjfNp/dde01f64fc66e6c7446edc3750f81cb0.jpg" },
+    { name: "星幣九", num: "9", type: "pentacles", eng: "Nine of Pentacles", keyword: "优雅", upright: "丰盛富足、优雅从容、自給自足、物质享受、独立自信、花园丰收、宁静", reversed: "過度劳累、物质主义、虚假繁荣、孤独空虚、依賴他人、表面光鲜", img: "https://i.postimg.cc/4d3FpD65/68db2a7d50d230a020feb7f6f404efa3.jpg" },
+    { name: "星幣十", num: "10", type: "pentacles", eng: "Ten of Pentacles", keyword: "圓滿", upright: "家族傳承、长期稳定、财富圓滿、遗产繼承、世代繁荣、根基深厚、归属", reversed: "家族冲突、财务不稳、傳統破裂、遗产纠纷、失去根基、离散", img: "https://i.postimg.cc/tTgmFK3d/40492228d3d7b1658ef883153e8d6e3b.jpg" },
+    { name: "星幣侍者", num: "Page", type: "pentacles", eng: "Page of Pentacles", keyword: "学习", upright: "学习热情、實际技能、计划制定、谨慎踏實、新工作開始、专注努力、潜力", reversed: "缺乏进展、不切實际、懶惰拖延、学习受阻、目標不明、浪费時間", img: "https://i.postimg.cc/76LQSF3S/372d86040b237875ac164802856a4432.jpg" },
+    { name: "星幣骑士", num: "Knight", type: "pentacles", eng: "Knight of Pentacles", keyword: "务實", upright: "勤勉可靠、务實稳重、责任心強、按部就班、耐心坚持、工作努力、守护", reversed: "停滞不前、無聊乏味、過于保守、缺乏冒险、效率低下、固執不变", img: "https://i.postimg.cc/G2pSvWFD/f9dedf51440bafc9ddb64b8ecf45362a.jpg" },
+    { name: "星幣女王", num: "Queen", type: "pentacles", eng: "Queen of Pentacles", keyword: "滋养", upright: "务實养育、富足慷慨、關愛家庭、接地氣的生活、物质与情感平衡、舒适", reversed: "工作与生活失衡、嫉妒他人、過度物质、忽视情感、操劳過度、焦虑", img: "https://i.postimg.cc/xCdFLwvN/9aa38a0ab78af98aeb73d93a00b74573.jpg" },
+    { name: "星幣国王", num: "King", type: "pentacles", eng: "King of Pentacles", keyword: "繁荣", upright: "物质成功、财务安全、商业头脑、可靠稳重、富足丰盛、投资有道、成就", reversed: "固執己见、物质主义、冒险财务、貪婪腐敗、失去判断、投资失敗", img: "https://i.postimg.cc/MG5FM6Q0/c8093dafa7eb0921bb16f32c77df51f6.jpg" }
+];const TAROT_TYPE_NAMES = { major: '大阿卡纳', wands: '权杖', cups: '圣杯', swords: '宝剑', pentacles: '星幣' };
 
 let currentTarotSpread = 'single';
 
@@ -621,7 +621,7 @@ function setTarotSpread(spread) {
     });
     const desc = document.getElementById('tarot-spread-desc');
     if (spread === 'single') {
-        if (desc) desc.textContent = '单张牌 · 直指当下';
+        if (desc) desc.textContent = '單张牌 · 直指當下';
     } else if (spread === 'three') {
         if (desc) desc.textContent = '三张牌 · 洞察全局';
     }
@@ -641,7 +641,7 @@ function resetTarotDivination() {
         btn.classList.toggle('active', btn.dataset.spread === 'single');
     });
     const desc = document.getElementById('tarot-spread-desc');
-    if (desc) desc.textContent = '单张牌 · 直指当下';
+    if (desc) desc.textContent = '單张牌 · 直指當下';
 }
 
 function startTarotDraw() {
@@ -689,16 +689,16 @@ return `
     let spreadLabel = '';
 
     if (currentTarotSpread === 'single') {
-        spreadLabel = '单张塔罗';
+        spreadLabel = '單张塔羅';
         const card = shuffled[0];
         resultHTML = `${qDisplay}
-        <div style="text-align:center;font-size:12px;color:var(--text-secondary);margin-bottom:12px;"><i class="fas fa-star-and-crescent"></i> 塔罗为你揭示 · 一切皆有答案</div>
-        <div class="tarot-row single-card">${cardHTML(card, '当下')}</div>`;
+        <div style="text-align:center;font-size:12px;color:var(--text-secondary);margin-bottom:12px;"><i class="fas fa-star-and-crescent"></i> 塔羅為你揭示 · 一切皆有答案</div>
+        <div class="tarot-row single-card">${cardHTML(card, '當下')}</div>`;
     } else if (currentTarotSpread === 'three') {
-        spreadLabel = '三张塔罗';
+        spreadLabel = '三张塔羅';
         const [card1, card2, card3] = shuffled.slice(0, 3);
         resultHTML = `${qDisplay}
-        <div style="text-align:center;font-size:12px;color:var(--text-secondary);margin-bottom:12px;"><i class="fas fa-star-and-crescent"></i> 三张牌为你揭示 · 洞见能量流动</div>
+        <div style="text-align:center;font-size:12px;color:var(--text-secondary);margin-bottom:12px;"><i class="fas fa-star-and-crescent"></i> 三张牌為你揭示 · 洞见能量流動</div>
         <div class="tarot-row">${cardHTML(card1, '牌一')}${cardHTML(card2, '牌二')}${cardHTML(card3, '牌三')}</div>`;
     }
 
@@ -741,7 +741,7 @@ function saveDiviHistory(entry) {
 }
 
 function clearDiviHistory() {
-    if (!confirm('确定要清空所有占卜记录吗？')) return;
+    if (!confirm('確定要清空所有占卜记录嗎？')) return;
     localStorage.removeItem(DIVI_HISTORY_KEY);
     renderDiviHistory();
 }
@@ -775,7 +775,7 @@ function renderDiviHistory() {
             </div>
             ${entry.question ? `<div class="divi-history-question">「${entry.question}」</div>` : ''}
             <div class="divi-history-cards">${cardTags}</div>
-            ${detailLines ? `<button class="divi-history-expand-btn" onclick="toggleDiviDetail(this)">查看解读 ▾</button>
+            ${detailLines ? `<button class="divi-history-expand-btn" onclick="toggleDiviDetail(this)">查看解讀 ▾</button>
             <div class="divi-history-detail">${detailLines}</div>` : ''}
         </div>`;
     }).join('');
@@ -784,7 +784,7 @@ function toggleDiviDetail(btn) {
     const detail = btn.nextElementSibling;
     if (!detail) return;
     const open = detail.classList.toggle('open');
-    btn.textContent = open ? '收起 ▴' : '查看解读 ▾';
+    btn.textContent = open ? '收起 ▴' : '查看解讀 ▾';
 }
 
 const _origSwitchFLTab = switchFLTab;
@@ -812,7 +812,7 @@ function renderFavorites() {
             <div class="stats-empty-state">
                 <div class="stats-empty-icon"><i class="fas fa-star"></i></div>
                 <h3>收藏夹空空如也</h3>
-                <p>点击消息旁的 ☆ 星标即可收藏</p>
+                <p>点击消息旁的 ☆ 星標即可收藏</p>
             </div>`;
         return;
     }
@@ -821,7 +821,7 @@ function renderFavorites() {
         const isUser = msg.sender === 'user';
         const senderName = isUser
             ? ((typeof settings !== 'undefined' && settings.myName) || '我')
-            : ((typeof settings !== 'undefined' && settings.partnerName) || msg.sender || '对方');
+            : ((typeof settings !== 'undefined' && settings.partnerName) || msg.sender || '對方');
         const ts = msg.timestamp ? new Date(msg.timestamp).toLocaleString('zh-CN', {
             month: '2-digit', day: '2-digit',
             hour: '2-digit', minute: '2-digit'
@@ -888,7 +888,7 @@ window._runMsgSearch = function() {
     const to = dateTo && dateTo.value ? new Date(dateTo.value + 'T23:59:59') : null;
 
     if (!q && !from && !to) {
-        resultsEl.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-secondary);font-size:13px;">输入关键词或选择日期开始搜索</div>';
+        resultsEl.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-secondary);font-size:13px;">輸入關鍵词或選擇日期開始搜索</div>';
         return;
     }
 
@@ -904,7 +904,7 @@ window._runMsgSearch = function() {
     });
 
     if (results.length === 0) {
-        resultsEl.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text-secondary);font-size:13px;">未找到 "${q || '相关'}" 的消息</div>`;
+        resultsEl.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text-secondary);font-size:13px;">未找到 "${q || '相關'}" 的消息</div>`;
         return;
     }
 
@@ -930,7 +930,7 @@ window._runMsgSearch = function() {
         const isUser = msg.sender === 'user';
         const senderName = isUser
             ? ((typeof settings !== 'undefined' && settings.myName) || '我')
-            : ((typeof settings !== 'undefined' && settings.partnerName) || msg.sender || '对方');
+            : ((typeof settings !== 'undefined' && settings.partnerName) || msg.sender || '對方');
         const ts = msg.timestamp ? new Date(msg.timestamp).toLocaleString('zh-CN', {
             month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
         }) : '';
@@ -948,7 +948,7 @@ window._runMsgSearch = function() {
                 <div style="font-size:13px;color:var(--text-primary);line-height:1.5;word-break:break-word;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">${content}</div>
             </div>
         </div>`;
-    }).join('') + (results.length > 100 ? `<div style="text-align:center;padding:10px;font-size:12px;color:var(--text-secondary);">仅显示前100条，共找到 ${results.length} 条</div>` : '');
+    }).join('') + (results.length > 100 ? `<div style="text-align:center;padding:10px;font-size:12px;color:var(--text-secondary);">僅顯示前100條，共找到 ${results.length} 條</div>` : '');
 };
 
 let wheelOptions = ["是", "否", "再想一想", "听你的"];
@@ -1002,7 +1002,7 @@ function initDecisionModule() {
 
     if (addOptionBtn && !addOptionBtn.dataset.initialized) {
         addOptionBtn.addEventListener('click', () => {
-            wheelOptions.push(`选项 ${wheelOptions.length + 1}`);
+            wheelOptions.push(`選项 ${wheelOptions.length + 1}`);
             renderPickerOptions();
             renderPickerCards();
         });
@@ -1017,7 +1017,7 @@ function initDecisionModule() {
     if (sendResultBtn && !sendResultBtn.dataset.initialized) {
         sendResultBtn.addEventListener('click', () => {
             if(wheelResultText) {
-                sendMessage(`✨ 随机抽签结果：${wheelResultText}`, 'normal');
+                sendMessage(`✨ 隨机抽签結果：${wheelResultText}`, 'normal');
                 hideModal(document.getElementById('wheel-modal'));
                 wheelResultText = "";
                 sendResultBtn.style.display = 'none';
@@ -1052,7 +1052,7 @@ function renderPickerOptions() {
         item.className = 'picker-option-item';
         item.innerHTML = `
             <div class="picker-option-color-dot" style="background:${colors[index % colors.length]}"></div>
-            <input type="text" class="picker-option-input" value="${opt}" placeholder="输入选项...">
+            <input type="text" class="picker-option-input" value="${opt}" placeholder="輸入選项...">
             <span class="picker-option-remove"><i class="fas fa-times"></i></span>
         `;
         item.querySelector('input').addEventListener('input', (e) => {
@@ -1061,7 +1061,7 @@ function renderPickerOptions() {
         });
         item.querySelector('.picker-option-remove').addEventListener('click', () => {
             if(wheelOptions.length <= 2) {
-                showNotification('至少保留两个选项', 'warning');
+                showNotification('至少保留两個選项', 'warning');
                 return;
             }
             wheelOptions.splice(index, 1);
@@ -1090,7 +1090,7 @@ function renderPickerCards(selectedIndex = -1) {
             card.style.borderTop = `3px solid ${colors[i % colors.length]}`;
         }
         card.style.animationDelay = (i * 0.06) + 's';
-        const label = opt || `选项${i+1}`;
+        const label = opt || `選项${i+1}`;
         card.textContent = label.length > 6 ? label.slice(0,5) + '…' : label;
         row.appendChild(card);
     });
@@ -1098,7 +1098,7 @@ function renderPickerCards(selectedIndex = -1) {
 
 function doPick() {
     if (wheelOptions.length < 2) {
-        showNotification("请至少添加两个选项", "warning");
+        showNotification("请至少新增两個選项", "warning");
         return;
     }
     const spinBtn = document.getElementById('spin-wheel-btn');
@@ -1279,7 +1279,7 @@ function initComboMenu() {
         const item = document.createElement('div');
         item.className = 'sticker-grid-item';
         item.style.position = 'relative';
-        item.innerHTML = `<img src="${src}" loading="lazy"><div class="sticker-delete-btn" title="删除"><i class="fas fa-times"></i></div>`;
+        item.innerHTML = `<img src="${src}" loading="lazy"><div class="sticker-delete-btn" title="刪除"><i class="fas fa-times"></i></div>`;
         item.querySelector('img').onclick = (e) => { e.stopPropagation(); onClick(); };
         item.querySelector('.sticker-delete-btn').onclick = (e) => { e.stopPropagation(); onDelete(); };
         return item;
@@ -1292,7 +1292,7 @@ function initComboMenu() {
                 <div class="empty-sticker-tip">
                     <i class="fas fa-user-circle"></i>
                     还没有我的专属表情哦<br>
-                    点击右上角"添加"按钮上传图片~
+                    点击右上角"新增"按钮上傳圖片~
                 </div>
             `;
             return;
@@ -1309,7 +1309,7 @@ function initComboMenu() {
             }, () => {
                 myStickerLibrary.splice(idx, 1);
                 localforage.setItem(getStorageKey('myStickerLibrary'), myStickerLibrary);
-                showNotification('✓ 已删除', 'success');
+                showNotification('✓ 已刪除', 'success');
                 renderMyStickerLibrary();
             });
             grid.appendChild(item);
@@ -1323,8 +1323,8 @@ function initComboMenu() {
             contentArea.innerHTML = `
                 <div class="empty-sticker-tip">
                     <i class="far fa-images"></i>
-                    对方表情库还是空的哦<br>
-                    请去"高级功能"->"自定义回复"->"表情库"中添加图片~
+                    對方表情庫还是空的哦<br>
+                    请去"高级功能"->"自訂回复"->"表情庫"中新增圖片~
                 </div>
             `;
             return;
@@ -1353,7 +1353,7 @@ function initComboMenu() {
 
         const customBtn = document.createElement('button');
         customBtn.className = 'custom-poke-btn';
-        customBtn.innerHTML = '<i class="fas fa-pen"></i> 自定义动作';
+        customBtn.innerHTML = '<i class="fas fa-pen"></i> 自訂動作';
         customBtn.onclick = (e) => {
             e.stopPropagation();
             picker.classList.remove('active');
@@ -1362,19 +1362,19 @@ function initComboMenu() {
         wrapper.appendChild(customBtn);
 
         const userPresets = [
-            "拍了拍对方的头",
-            "戳了戳对方的脸颊",
-            "抱住了对方",
-            "给对方比了个心",
-            "牵起了对方的手",
-            "看着对方发呆"
+            "拍了拍對方的头",
+            "戳了戳對方的脸颊",
+            "抱住了對方",
+            "給對方比了個心",
+            "牵起了對方的手",
+            "看著對方發呆"
         ];
 
         const title = document.createElement('div');
         title.style.fontSize = '12px';
         title.style.color = 'var(--text-secondary)';
         title.style.marginBottom = '5px';
-        title.innerText = '快捷动作';
+        title.innerText = '快捷動作';
         wrapper.appendChild(title);
 
         userPresets.forEach(text => {
@@ -1402,18 +1402,18 @@ function initComboMenu() {
 
 (function() {
     var STOP_WORDS = new Set([
-        '的','了','是','我','你','他','她','它','们','这','那','有','在','就','也','都',
-        '和','与','或','但','不','没','很','太','更','最','已','被','让','把','对','从',
-        '到','于','以','为','之','其','而','则','所','等','啊','哦','嗯','哈','呢','吧',
-        '吗','嘛','呀','哇','哎','唉','嗯嗯','哈哈','嘻嘻','呵呵','哦哦','啊啊','哈哈哈',
-        '一','二','三','四','五','六','七','八','九','十','个','次','条','件','种',
-        '好','行','可以','可','又','再','还','来','去','说','想','知道','觉得','感觉',
-        '什么','怎么','为什么','哪','谁','哪里','怎样','如何','这么','那么',
-        '然后','因为','所以','如果','虽然','但是','而且','不过','只是','只有',
-        '没有','不是','还是','就是','真的','对啊','好的','好吧','那个','这个',
-        '今天','昨天','明天','现在','以前','以后','时候','时间','一下','一直','一个',
+        '的','了','是','我','你','他','她','它','们','這','那','有','在','就','也','都',
+        '和','与','或','但','不','没','很','太','更','最','已','被','讓','把','對','从',
+        '到','于','以','為','之','其','而','則','所','等','啊','哦','嗯','哈','呢','吧',
+        '嗎','嘛','呀','哇','哎','唉','嗯嗯','哈哈','嘻嘻','呵呵','哦哦','啊啊','哈哈哈',
+        '一','二','三','四','五','六','七','八','九','十','個','次','條','件','种',
+        '好','行','可以','可','又','再','还','來','去','说','想','知道','觉得','感觉',
+        '什么','怎么','為什么','哪','谁','哪裡','怎樣','如何','這么','那么',
+        '然后','因為','所以','如果','虽然','但是','而且','不過','只是','只有',
+        '没有','不是','还是','就是','真的','對啊','好的','好吧','那個','這個',
+        '今天','昨天','明天','现在','以前','以后','時候','時間','一下','一直','一個',
         'ok','OK','Ok','yes','no','hh','hhhh','hhh','嗯','额',
-        '图片','表情','语音','【图片】','【表情】','【语音】','撤回了一条消息','已撤回'
+        '圖片','表情','语音','【圖片】','【表情】','【语音】','撤回了一條消息','已撤回'
     ]);
 
     function tokenize(text) {
@@ -1425,8 +1425,8 @@ function initComboMenu() {
             .toLowerCase();
         var words = {};
         var cn = text.replace(/[a-z ]/g, '');
-        // 使用非重叠分词：优先提取长词，避免"我想你"同时产生"我想"和"想你"
-        // 策略：对每个起点只取一次最长匹配（4>3>2），跳过已覆盖字符
+        // 使用非重叠分词：优先提取长词，避免"我想你"同時产生"我想"和"想你"
+        // 策略：對每個起点只取一次最长匹配（4>3>2），跳過已覆蓋字符
         var covered = new Array(cn.length).fill(false);
         // 先扫一遍提取4字词
         for (var i = 0; i + 4 <= cn.length; i++) {
@@ -1434,10 +1434,10 @@ function initComboMenu() {
             if (!STOP_WORDS.has(w4)) {
                 words[w4] = (words[w4] || 0) + 2.4;
                 covered[i] = covered[i+1] = covered[i+2] = covered[i+3] = true;
-                i += 3; // 跳过已覆盖字符
+                i += 3; // 跳過已覆蓋字符
             }
         }
-        // 再扫3字词（跳过已覆盖位置）
+        // 再扫3字词（跳過已覆蓋位置）
         covered = new Array(cn.length).fill(false); // 重置，用于3字
         for (var j = 0; j + 3 <= cn.length; j++) {
             var w3 = cn.slice(j, j + 3);
@@ -1446,14 +1446,14 @@ function initComboMenu() {
                 j += 2;
             }
         }
-        // 2字词：步长2，非重叠，不与已有词重复计数
+        // 2字词：步长2，非重叠，不与已有词重覆计數
         for (var k = 0; k + 2 <= cn.length; k += 2) {
             var w2 = cn.slice(k, k + 2);
             if (!STOP_WORDS.has(w2)) {
                 words[w2] = (words[w2] || 0) + 1;
             }
         }
-        // 英文单词（长度≥3）
+        // 英文單词（长度≥3）
         (text.match(/[a-z]{3,}/g) || []).forEach(function(w) {
             if (!STOP_WORDS.has(w)) words[w] = (words[w] || 0) + 1;
         });
@@ -1615,11 +1615,11 @@ function initComboMenu() {
         if (!container) return;
 
         if (typeof messages === 'undefined' || !messages || !messages.length) {
-            container.innerHTML = '<div class="wc-empty"><i class="fas fa-ghost"></i><p>还没有聊天记录</p><span>多聊几句，词云就会出现～</span></div>';
+            container.innerHTML = '<div class="wc-empty"><i class="fas fa-ghost"></i><p>还没有聊天记录</p><span>多聊几句，词云就會出现～</span></div>';
             return;
         }
 
-        var pName = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '对方';
+        var pName = (typeof settings !== 'undefined' && settings.partnerName) ? settings.partnerName : '對方';
         var mName = (typeof settings !== 'undefined' && settings.myName)      ? settings.myName      : '我';
 
         var partnerMsgs = messages.filter(function(m) { return m.sender !== 'user' && m.text && m.type !== 'system' && m.type !== 'call-event'; });
@@ -1645,7 +1645,7 @@ function initComboMenu() {
         function renderRank(words) {
             var el = container.querySelector('.wc-rank-list');
             if (!el) return;
-            if (!words.length) { el.innerHTML = '<div class="wc-rank-empty">暂无数据</div>'; return; }
+            if (!words.length) { el.innerHTML = '<div class="wc-rank-empty">暫無數據</div>'; return; }
             var cs     = getComputedStyle(document.documentElement);
             var accent = cs.getPropertyValue('--accent-color').trim() || '#c5a47e';
             var rgb    = hex3(accent);
@@ -1670,7 +1670,7 @@ function initComboMenu() {
             var el = container.querySelector('.wc-summary');
             if (!el) return;
             el.innerHTML =
-                '<span class="wc-summary-pill"><i class="fas fa-comment-dots"></i> ' + d.total + ' 条</span>'
+                '<span class="wc-summary-pill"><i class="fas fa-comment-dots"></i> ' + d.total + ' 條</span>'
                 + '<span class="wc-summary-pill"><i class="fas fa-font"></i> ' + d.words.length + ' 词</span>';
         }
 
@@ -1699,7 +1699,7 @@ function initComboMenu() {
                 +     '<button class="wc-view-btn'+(cur==='partner'?' active':'')+'" data-view="partner">'+pName+'</button>'
                 +     '<button class="wc-view-btn'+(cur==='me'?' active':'')+'" data-view="me">'+mName+'</button>'
                 +   '</div></div>'
-                +   '<button class="wc-regen-btn" title="换一种布局"><i class="fas fa-redo"></i></button>'
+                +   '<button class="wc-regen-btn" title="換一种布局"><i class="fas fa-redo"></i></button>'
                 + '</div>'
                 + '<div class="wc-summary"></div>'
                 + '<div class="wc-canvas-wrap">'

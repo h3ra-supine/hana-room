@@ -10377,7 +10377,7 @@
             }
         }
 
-        /* 超窄屏（≤360px）：存储用量三格改为自动换行排列 */
+        /* 超窄屏（≤360px）：存储用量三格改為自動換行排列 */
         @media (max-width: 360px) {
             .dm-stats-grid {
                 grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
@@ -10835,9 +10835,9 @@
             border-color: var(--accent-color) !important;
             outline: none;
         }
-/* ========== 新增功能纯净样式 ========== */
+/* ========== 新增功能纯净樣式 ========== */
 
-/* 弹窗结构优化 */
+/* 弹窗結构优化 */
 #wishlist-modal .modal-content,
 #watchlist-modal .modal-content {
     display: flex;
@@ -10854,7 +10854,7 @@
     min-height: 120px;
 }
 
-/* 空状态（强制高度，永不扁塌） */
+/* 空狀態（強制高度，永不扁塌） */
 .empty-state {
     min-height: 260px;
     display: flex;
@@ -10868,7 +10868,7 @@
     line-height: 1.8;
 }
 
-/* 筛选栏 */
+/* 筛選栏 */
 .wish-filter-bar,
 .watch-filter-bar {
     display: flex;
@@ -10936,7 +10936,7 @@
 /* 备注 */
 .wishlist-note,
 .watchlist-note {
-    font-family: "FangSong", "仿宋", "楷体", "KaiTi", serif;
+    font-family: "FangSong", "仿宋", "楷體", "KaiTi", serif;
     font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.5;
@@ -11052,7 +11052,7 @@
     color: #ef4444;
 }
 
-/* 梦角想说按钮 */
+/* 夢角想说按钮 */
 .comment-btn {
     border: 1px solid rgba(var(--accent-color-rgb), 0.25);
     color: var(--text-secondary);
